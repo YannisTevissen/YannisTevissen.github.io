@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="A long run of video frames is reduced to a handful of visual tokens before reaching the language model, which is where efficiency mechanisms act.">
+  <rect width="640" height="400" fill="#fcfbf9"/>
+
+  <!-- video: many frames -->
+  <g stroke="#dedbd4" stroke-width="1.5" fill="#f4f2ee">
+    <rect x="52" y="90" width="44" height="32" rx="3"/>
+    <rect x="52" y="130" width="44" height="32" rx="3"/>
+    <rect x="52" y="170" width="44" height="32" rx="3"/>
+    <rect x="52" y="210" width="44" height="32" rx="3"/>
+    <rect x="52" y="250" width="44" height="32" rx="3"/>
+    <rect x="104" y="90" width="44" height="32" rx="3"/>
+    <rect x="104" y="130" width="44" height="32" rx="3"/>
+    <rect x="104" y="170" width="44" height="32" rx="3"/>
+    <rect x="104" y="210" width="44" height="32" rx="3"/>
+    <rect x="104" y="250" width="44" height="32" rx="3"/>
+    <rect x="156" y="90" width="44" height="32" rx="3"/>
+    <rect x="156" y="130" width="44" height="32" rx="3"/>
+    <rect x="156" y="170" width="44" height="32" rx="3"/>
+    <rect x="156" y="210" width="44" height="32" rx="3"/>
+    <rect x="156" y="250" width="44" height="32" rx="3"/>
+  </g>
+  <g fill="#1f4f7a">
+    <rect x="104" y="130" width="44" height="32" rx="3"/>
+    <rect x="52" y="210" width="44" height="32" rx="3"/>
+    <rect x="156" y="250" width="44" height="32" rx="3"/>
+  </g>
+
+  <!-- funnel: select, merge, compress -->
+  <path d="M222 86 L338 150 L338 222 L222 286 Z" fill="#f4f2ee" stroke="#dedbd4" stroke-width="1.5"/>
+  <rect x="246" y="176" width="60" height="7" rx="3.5" fill="#c4c0b7"/>
+  <rect x="256" y="190" width="40" height="7" rx="3.5" fill="#dedbd4"/>
+
+  <!-- compact token strip -->
+  <g fill="#1f4f7a">
+    <rect x="358" y="170" width="16" height="32" rx="3"/>
+    <rect x="380" y="170" width="16" height="32" rx="3"/>
+    <rect x="402" y="170" width="16" height="32" rx="3"/>
+  </g>
+  <line x1="428" y1="186" x2="456" y2="186" stroke="#1f4f7a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M452 180 L460 186 L452 192" fill="none" stroke="#1f4f7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- language model -->
+  <rect x="470" y="136" width="118" height="100" rx="10" fill="#f4f2ee" stroke="#1f4f7a" stroke-width="2"/>
+  <rect x="490" y="164" width="78" height="7" rx="3.5" fill="#1f4f7a"/>
+  <rect x="490" y="182" width="58" height="7" rx="3.5" fill="#c4c0b7"/>
+  <rect x="490" y="200" width="68" height="7" rx="3.5" fill="#dedbd4"/>
+</svg>

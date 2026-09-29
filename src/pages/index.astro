@@ -7,7 +7,7 @@ const title = "Yannis Tevissen - Head of Research at Moments Lab";
 const description =
   "How can a model efficiently understand long-context data with complex temporal, spatial, and narrative dependencies? Research at Moments Lab, with work on fairness, accessibility, and disability representation.";
 const keywords =
-  "Yannis Tevissen, multimodal retrieval, video understanding, video indexing, frame selection, PEEK, vision language models, AI fairness, accessibility, assistive technology, AI4Science, Moments Lab, Head of Research";
+  "Yannis Tevissen, multimodal retrieval, video understanding, video indexing, frame selection, PEEK, vision language models, AI fairness, accessibility, assistive technology, AI4Science, Moments Lab, Head of Research, SAMOVAR, Télécom SudParis";
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -19,6 +19,11 @@ const personSchema = {
     "@type": "Organization",
     name: "Moments Lab",
     url: "https://momentslab.com",
+  },
+  affiliation: {
+    "@type": "ResearchOrganization",
+    name: "SAMOVAR, Télécom SudParis, Institut Polytechnique de Paris",
+    url: "https://samovar.telecom-sudparis.eu/",
   },
   sameAs: [
     "https://scholar.google.com/citations?user=jEnK4FIAAAAJ",
@@ -169,12 +174,17 @@ const selectedWork: WorkEntry[] = [
             <h1 id="hero-title" class="hero-role">
               Head of Research · <a href="https://research.momentslab.com">Moments Lab</a>
             </h1>
+            <p class="hero-affiliation">
+              Associate Researcher · <a href="https://samovar.telecom-sudparis.eu/">SAMOVAR</a>, Télécom SudParis
+            </p>
             <p class="hero-lead">
               I lead research on <a href="/research/">multimodal retrieval and reasoning</a> at
               <a href="https://research.momentslab.com">Moments Lab</a>, after a PhD at
               <a href="https://www.ip-paris.fr/">Institut Polytechnique de Paris</a> on
               <a href="/research/#thesis">multimodal speaker diarization</a>, advised by Jérôme Boudy and Gérard
-              Chollet. One question governs my work: how can a model efficiently understand long-context data with
+              Chollet. I am also an associate researcher at
+              <a href="https://samovar.telecom-sudparis.eu/">SAMOVAR</a>, Télécom SudParis, where I co-supervise PhD
+              work on efficient video understanding. One question governs my work: how can a model efficiently understand long-context data with
               complex temporal, spatial and narrative dependencies?
             </p>
             <p>
