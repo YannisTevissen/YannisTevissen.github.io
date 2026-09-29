@@ -714,8 +714,29 @@ strong {
   text-decoration-color: var(--rule-strong);
 }
 
-.hero-role a:hover {
+.hero-role a:hover,
+.hero-affiliation a:hover {
   color: var(--accent);
+}
+
+.hero-role:has(+ .hero-affiliation) {
+  margin-bottom: 0.3rem;
+}
+
+.hero-affiliation {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 0 0 1.1rem;
+}
+
+.hero-affiliation a {
+  color: inherit;
+  text-decoration-color: var(--rule-strong);
 }
 
 .hero-lead {
@@ -1451,6 +1472,7 @@ li.has-thumb:has(> .thumb:is(.thumb-1, .thumb-2, .thumb-3, .thumb-4, .thumb-5, .
      line, but vertical padding on an inline box grows the hit area without
      moving any text. */
   .hero-role a,
+  .hero-affiliation a,
   .hero-lead a {
     padding-block: 0.4rem;
   }
