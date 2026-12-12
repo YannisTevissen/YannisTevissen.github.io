@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Motion Analysis to Agentic Video Understanding - Yannis Tevissen</title>
+<meta name="description" content="Slides of Yannis Tevissen&#x27;s talk at GenerationAI Paris, 2 December 2026: what it costs to watch video, frame selection with PEEK, and agentic video understanding.">
+<link rel="canonical" href="https://yannistevissen.fr/slides/generationai-2026/">
+<meta property="og:title" content="From Motion Analysis to Agentic Video Understanding">
+<meta property="og:description" content="Slides of Yannis Tevissen&#x27;s talk at GenerationAI Paris, 2 December 2026: what it costs to watch video, frame selection with PEEK, and agentic video understanding.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#141414">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600&amp;display=swap">
+<style>
+* { margin: 0 }
+html, body { height: 100%; background: #0b0b0b; overflow: hidden }
+body { font: 32px/1.2 sans-serif; counter-reset: page }
+#view { position: fixed; inset: 0; overflow: hidden }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0 }
+#stage > section { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; box-sizing: border-box; isolation: isolate; visibility: hidden; display: block }
+#stage > section.on { visibility: visible; z-index: 2 }
+#stage > section.out { visibility: visible; z-index: 1 }
+#stage > section:not(.play) * { animation-play-state: paused !important }
+#stage > section:not(.on):not(.out) * { animation: none !important }
+h1 { font-size: 96px; font-weight: 600 }
+h2 { font-size: 64px; font-weight: 600 }
+h3 { font-size: 44px; font-weight: 600 }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty }
+table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px }
+th, td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0 }
+x-shape, x-icon, x-embed { display: block }
+/* transitions: the class sits on the slide being left */
+.fx-fade-in { animation: fxFadeIn 450ms ease both }
+.fx-fade-out { animation: fxFadeOut 450ms ease both }
+.fx-push-in { animation: fxPushIn 550ms cubic-bezier(.2,.7,.2,1) both }
+.fx-push-out { animation: fxPushOut 550ms cubic-bezier(.2,.7,.2,1) both }
+.fx-push-in.back { animation-name: fxPushInBack }
+.fx-push-out.back { animation-name: fxPushOutBack }
+@keyframes fxFadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes fxFadeOut { from { opacity: 1 } to { opacity: 0 } }
+@keyframes fxPushIn { from { transform: translateX(100%) } to { transform: none } }
+@keyframes fxPushOut { from { transform: none } to { transform: translateX(-100%) } }
+@keyframes fxPushInBack { from { transform: translateX(-100%) } to { transform: none } }
+@keyframes fxPushOutBack { from { transform: none } to { transform: translateX(100%) } }
+@media (prefers-reduced-motion: reduce) {
+  #stage *, #stage > section { animation: none !important; transition: none !important }
+}
+#bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 14px; align-items: center; justify-content: center;
+  padding: 10px 16px; font: 14px/1.2 system-ui, sans-serif; color: #d9d9d9; background: linear-gradient(transparent, #000c);
+  opacity: 0; transition: opacity .25s }
+body:hover #bar, #bar:focus-within { opacity: 1 }
+#bar button { font: inherit; color: inherit; background: #ffffff1a; border: 1px solid #ffffff33; border-radius: 6px; padding: 6px 12px; cursor: pointer }
+#bar a { color: #e4ff77 }
+#count { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0) }
+/* deck styles */
+/* From Motion Analysis to Agentic Video Understanding — GenerationAI Paris 2026
+   Moments Lab design system. ONE ground: Off White.
+   Soft Black is reserved for the cover, the two section dividers and the close. */
+
+:root {
+  --sb: #141414;
+  --ow: #f3f1ee;
+  --white: #ffffff;
+  --citron: #e4ff77;
+  --purple: #6342e8;
+  --lav: #adaaff;
+  --stone: #d9cec3;
+  --orange: #ff8934;
+  --muted: #5c5c5c;
+  --muted-d: #a3a3a3;
+  --hair: #d6d2cc;
+  --hair-d: #333333;
+}
+
+section {
+  counter-increment: page;
+  padding: 88px 128px 140px;
+  background: var(--ow);
+  color: var(--sb);
+  font-family: "Public Sans", system-ui, sans-serif;
+  font-weight: 400;
+}
+
+.dark { background: var(--sb); color: var(--white); }
+
+/* ---------- type scale: 112 / 76 / 44 / 34 / 28 / 23 ---------- */
+
+h1 { font-size: 112px; font-weight: 400; line-height: 1.02; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 76px; font-weight: 400; line-height: 1.06; margin: 0; letter-spacing: -0.01em; }
+h3 { font-size: 34px; font-weight: 500; line-height: 1.2; margin: 0; }
+p  { font-size: 28px; font-weight: 400; line-height: 1.45; margin: 0; }
+
+.eyebrow {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin: 0 0 20px;
+}
+.dark .eyebrow { color: var(--citron); }
+
+.lead { font-size: 36px; font-weight: 400; line-height: 1.32; }
+.sub  { font-size: 30px; font-weight: 400; line-height: 1.4; color: var(--muted); }
+.dark .sub { color: #d9d9d9; }
+.note { font-size: 26px; line-height: 1.45; color: var(--muted); }
+
+b { font-weight: 600; }
+.ac { color: var(--purple); }
+.dark .ac { color: var(--citron); }
+.mark { background: var(--citron); padding: 0 10px; border-radius: 4px; }
+
+/* ---------- footer, identical on every content slide ---------- */
+
+.foot {
+  position: absolute;
+  left: 128px;
+  bottom: 60px;
+  width: 1540px;
+  font-size: 24px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  margin: 0;
+}
+.pageno {
+  position: absolute;
+  right: 128px;
+  bottom: 60px;
+  width: 100px;
+  text-align: right;
+  font-size: 24px;
+  color: var(--muted);
+  margin: 0;
+}
+.pageno::after { content: counter(page); }
+.footrule {
+  position: absolute;
+  left: 128px;
+  bottom: 110px;
+  width: 1664px;
+  height: 1px;
+  background: var(--hair);
+}
+
+/* ---------- the figure frame ---------- */
+
+.fig {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+}
+.fig img { display: block; }
+.figcap {
+  font-size: 25px;
+  line-height: 1.4;
+  color: var(--muted);
+  align-self: flex-start;
+}
+.figcap b { color: var(--sb); font-weight: 600; }
+
+/* ---------- cards ---------- */
+
+.cards { display: flex; gap: 20px; }
+.card {
+  flex: 1;
+  background: var(--white);
+  border-radius: 12px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.card h3 { font-size: 32px; }
+.card p { font-size: 25px; line-height: 1.4; color: var(--muted); }
+.card .tagline {
+  font-size: 21px;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: var(--purple);
+  text-transform: uppercase;
+}
+.card .bignum { font-size: 84px; font-weight: 300; line-height: 1; color: var(--purple); }
+
+/* ---------- two-column split ---------- */
+
+.split { display: flex; gap: 56px; }
+.split > div { flex: 1; display: flex; flex-direction: column; gap: 18px; }
+.rule { border-top: 3px solid var(--sb); padding-top: 22px; }
+.rule-q { border-top: 3px solid var(--purple); padding-top: 22px; }
+
+/* ---------- stat tiles ---------- */
+
+.stats { display: flex; gap: 20px; }
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 26px 32px;
+  background: var(--white);
+  border-radius: 12px;
+}
+.stat .num { font-size: 72px; font-weight: 300; line-height: 1; color: var(--purple); }
+.stat .lbl { font-size: 27px; line-height: 1.3; color: var(--muted); }
+
+/* ---------- era strip ---------- */
+
+.eras { display: flex; gap: 0; }
+.era {
+  flex: 1;
+  padding: 26px 28px 0 0;
+  border-top: 3px solid var(--hair);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.era.on { border-top: 3px solid var(--purple); }
+.era .yr { font-size: 32px; font-weight: 600; color: var(--purple); }
+.era h3 { font-size: 28px; font-weight: 600; }
+.era p { font-size: 23px; line-height: 1.35; color: var(--muted); }
+
+/* ---------- pipeline / loop nodes ---------- */
+
+.loop { display: flex; align-items: stretch; gap: 16px; }
+.node {
+  flex: 1;
+  background: var(--white);
+  border-radius: 12px;
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.node.key { background: var(--citron); }
+.node .k { font-size: 21px; letter-spacing: 0.08em; font-weight: 600; color: var(--purple); text-transform: uppercase; }
+.node h3 { font-size: 28px; font-weight: 600; }
+.node p { font-size: 23px; line-height: 1.3; color: var(--muted); }
+.node.key p { color: #3d3d3d; }
+.node .qty { font-size: 50px; font-weight: 300; line-height: 1.05; color: var(--sb); }
+.arrow { width: 44px; height: 32px; flex: none; align-self: center; }
+
+/* ---------- vertical steps (the agent stack) ---------- */
+
+.steps { display: flex; flex-direction: column; gap: 14px; }
+.step {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  background: var(--white);
+  border-radius: 12px;
+  padding: 20px 26px;
+}
+.step.key { background: var(--citron); }
+.step .n { font-size: 40px; font-weight: 300; line-height: 1; color: var(--purple); width: 56px; flex: none; }
+.step .tt { font-size: 30px; font-weight: 600; line-height: 1.2; color: var(--sb); }
+.step .dd { font-size: 23px; line-height: 1.3; color: var(--muted); }
+.step.key .dd { color: #3d3d3d; }
+
+/* ---------- horizontal bars, drawn in HTML so the deck font applies ---------- */
+
+.bars { display: flex; flex-direction: column; gap: 22px; }
+.barrow { display: flex; align-items: center; gap: 16px; }
+.barrow .bl { width: 130px; text-align: right; font-size: 25px; line-height: 1.2; color: var(--muted); flex: none; }
+.barrow .bb { height: 38px; border-radius: 3px; background: var(--stone); flex: none; }
+.barrow .bb.on { background: var(--purple); }
+.barrow .bv { font-size: 29px; font-weight: 600; line-height: 1.2; color: var(--muted); }
+.barrow .bv.on { color: var(--purple); }
+
+/* ---------- mini before/after bars in the gain tiles ---------- */
+
+.mini { display: flex; flex-direction: column; gap: 8px; }
+.mini .mb { height: 16px; border-radius: 3px; background: var(--stone); }
+.mini .mb.on { background: var(--purple); }
+
+/* ---------- numbered rows ---------- */
+
+.tk { display: flex; flex-direction: column; gap: 18px; }
+.tkrow { display: flex; gap: 28px; align-items: flex-start; border-top: 1px solid var(--hair); padding-top: 18px; }
+.tkrow .n { font-size: 44px; font-weight: 300; line-height: 1; color: var(--purple); width: 66px; flex: none; }
+.tkrow .t { font-size: 32px; font-weight: 600; line-height: 1.28; }
+.tkrow .t span { font-weight: 400; font-size: 25px; color: var(--muted); }
+
+/* ---------- divider ---------- */
+
+.sec-pattern { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0.26; }
+.sec-body { position: absolute; left: 128px; top: 360px; width: 1400px; display: flex; flex-direction: column; gap: 26px; }
+.sec-num { font-size: 26px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--citron); margin: 0; }
+
+/* ---------- cover ---------- */
+
+.cover-mark { position: absolute; left: 128px; top: 110px; width: 301px; height: 42px; object-fit: contain; }
+
+/* ---------- lists ---------- */
+
+ul { margin: 0; padding-left: 34px; }
+li { font-size: 31px; line-height: 1.35; margin-top: 18px; }
+.cover-body { position: absolute; left: 128px; top: 320px; width: 1560px; }
+.cover-meta { position: absolute; left: 128px; bottom: 120px; width: 1660px; display: flex; flex-direction: column; gap: 10px; }
+
+/* ---------- team chips ---------- */
+
+.team { display: flex; flex-wrap: wrap; gap: 12px; }
+.chip { background: var(--white); border-radius: 4px; padding: 14px 22px; font-size: 24px; line-height: 1.2; margin: 0; }
+
+/* ---------- motion ---------- */
+
+.rise { animation: rise 460ms ease-out both; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.d1 { animation-delay: 90ms; }
+.d2 { animation-delay: 200ms; }
+.d3 { animation-delay: 310ms; }
+
+/* ---------- brand band: the Timeline pattern as a strip on the right, never behind text ---------- */
+
+.band { position: absolute; left: 1500px; top: 0; width: 420px; height: 1080px; overflow: hidden; }
+.band img { position: absolute; left: -1500px; top: 0; width: 1920px; height: 1080px; opacity: 0.9; }
+
+/* ---------- slide 2: example requests ---------- */
+
+.hk { display: flex; gap: 24px; }
+.hc { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.hc img { display: block; border-radius: 10px; }
+.hs { font-size: 24px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--purple); }
+.hq { font-size: 36px; font-weight: 500; line-height: 1.22; }
+
+</style>
+</head>
+<body>
+<h1 class="sr">From Motion Analysis to Agentic Video Understanding</h1>
+<div id="view"><main id="stage" aria-live="polite">
+<section hidden id="cover" class="dark" data-transition="fade">
+<div class="band"><img src="img/110fcb70adbe679dd140d0bf51ee9b9c.png" alt="" width="1920" height="1080"></div>
+<img class="cover-mark" src="img/01d7740dc7f28770610afabe9fd52243.svg" alt="Moments Lab" width="301" height="42">
+<div class="cover-body" style="top:270px;width:1300px">
+<p class="eyebrow rise">GenerationAI Paris · Dec. 2, 2026</p>
+<h1 class="rise d1" style="font-size:116px">From motion analysis<br>to <span class="ac">agentic</span> video<br>understanding</h1>
+</div>
+<div class="cover-meta" style="width:1300px;bottom:110px;gap:12px">
+<p class="lead rise d2" style="font-size:42px;font-weight:500">Yannis Tevissen</p>
+<p class="sub rise d2" style="font-size:31px">Head of Research, Moments Lab · Associate Researcher, Télécom SudParis</p>
+</div>
+
+</section>
+<section hidden id="hook" data-transition="fade">
+<p class="eyebrow">The questions</p>
+<h2 style="width:1620px">Questions no keyword can answer</h2>
+<div class="hk rise d1" style="margin-top:48px">
+<div class="hc">
+<img src="img/b11da2471c29d701ae246f888e744bd0.jpg" alt="A young woman smiling as she fires a confetti cannon" width="398" height="300" style="object-fit:cover">
+<p class="hs">A face</p>
+<p class="hq">“The moment she bursts out laughing.”</p>
+</div>
+<div class="hc">
+<img src="img/e7977bd9c1b17fe7df2b34906416ff41.jpg" alt="A bearded king in a crown, his face painted, from a fictional drama series" width="398" height="300" style="object-fit:cover">
+<p class="hs">A voice, a story</p>
+<p class="hq">“Where the king talks about family and loyalty.”</p>
+</div>
+<div class="hc">
+<img src="img/ca31c17abbd578e75d0b7d8a4fc86e56.jpg" alt="A man at a podium during the 1969 Apollo 11 press conference" width="398" height="300" style="object-fit:cover">
+<p class="hs">An archive, 1969</p>
+<p class="hq">“When Armstrong is asked about his first words on the Moon.”</p>
+</div>
+<div class="hc">
+<img src="img/b500009e53b9a1034d213ce43aef29bc.jpg" alt="A snowy slope at sunset with fir trees against the sky" width="398" height="300" style="object-fit:cover">
+<p class="hs">A few seconds</p>
+<p class="hq">“The two seconds a skier crosses the frame.”</p>
+</div>
+</div>
+<p class="lead rise d3" style="margin-top:44px;width:1620px;font-size:38px">Each one lives in a face, a voice or a few seconds of footage. <b>Never in a tag.</b></p>
+<div class="footrule"></div>
+<p class="foot">Editorial requests, not search queries.</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="speaker">
+<p class="eyebrow">Who is talking</p>
+<h2>Yannis Tevissen</h2>
+<div class="split rise d1" style="margin-top:56px;gap:64px">
+<div style="flex:0 0 820px;flex-direction:row;gap:44px;align-items:flex-start">
+<img src="img/1a63dbd8f5f825d3f9c280757836cc2c.jpg" alt="Portrait of Yannis Tevissen" width="320" height="320" style="object-fit:cover;border-radius:12px;flex:none">
+<ul style="flex:1">
+<li style="margin-top:0"><b>Head of Research</b>, Moments Lab</li>
+<li><b>Associate Researcher</b>, Télécom SudParis</li>
+<li>PhD, Institut Polytechnique de Paris</li>
+<li>Video understanding, speech, multimodal AI</li>
+</ul>
+</div>
+<div class="fig" style="flex:1;padding:30px 32px 28px;align-items:flex-start;gap:20px">
+<img src="img/863bbc3e4d94ec24b0b92714c3dfddc3.svg" alt="Moments Lab" width="258" height="36" style="object-fit:contain">
+<p style="font-size:26px;line-height:1.35">We help media teams find the moments in their video libraries that matter, and act on them fast.</p>
+<img src="img/a49f062a9f7ad3101b758184003b2489.gif" alt="The Moments Lab interface: a video player beside a list of time-coded moments, each with a thumbnail and a one-line description" width="716" height="394" style="object-fit:cover;border-radius:8px">
+</div>
+</div>
+<div class="footrule"></div>
+<p class="foot">research.momentslab.com</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="older" data-transition="push">
+<p class="eyebrow">A long run-up</p>
+<h2 style="width:1560px">Video understanding is older<br>than artificial intelligence</h2>
+<div class="split rise d1" style="margin-top:40px;gap:64px">
+<div style="flex:0 0 640px;gap:0">
+<div class="rule-q">
+<p class="ac" style="font-size:44px;font-weight:300;line-height:1.1">1950</p>
+<p style="margin-top:6px;font-size:28px">Gibson describes optical flow</p>
+</div>
+<div class="rule" style="margin-top:36px;border-top-color:#d6d2cc">
+<p style="font-size:44px;font-weight:300;line-height:1.1;color:#5c5c5c">1956</p>
+<p style="margin-top:6px;font-size:28px;color:#5c5c5c">“Artificial intelligence” gets its name</p>
+</div>
+<div class="rule-q" style="margin-top:36px">
+<p class="ac" style="font-size:44px;font-weight:300;line-height:1.1">1981</p>
+<p style="margin-top:6px;font-size:28px">Horn &amp; Schunck: machines compute motion</p>
+</div>
+</div>
+<div class="fig" style="flex:1;padding:24px">
+<img src="img/aed0da2891f8274be87c12e90301634e.png" alt="Computed and exact optical flow fields for a rotating cylinder and a rotating sphere, from Horn and Schunck 1981" width="860" height="540" style="object-fit:contain">
+</div>
+</div>
+<div class="footrule"></div>
+<p class="foot">Figure: (Horn &amp; Schunck, 1981, Figs. 10–11). Optical flow: (Gibson, 1950).</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="eras">
+<p class="eyebrow">Twenty years in four steps</p>
+<h2 style="width:1600px">What “understanding a video” has meant</h2>
+<img class="rise d1" src="img/2d9b521504ccb757a0272109c0d90c39.png" alt="A timeline of four eras. 2004: hand-crafted motion features on the KTH actions dataset, naming the action. 2014: deep convolutional networks on Sports-1M and ActivityNet, picking a label. 2021: CLIP puts images and text in one space, matching any sentence. 2024: vision-language models describe and answer, holding a conversation." width="1664" height="520" style="object-fit:contain;margin-top:56px">
+<div class="footrule"></div>
+<p class="foot">(Schuldt et al., 2004; Karpathy et al., 2014; Radford et al., 2021; Tang et al., 2025)</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="landscape">
+<p class="eyebrow">Where we are now</p>
+<h2 style="width:1600px">Enter vision-language models</h2>
+<div class="split rise d1" style="margin-top:36px;gap:40px">
+<div class="fig" style="flex:0 0 1190px;padding:16px">
+<img src="img/6c695b8a5347353ad92cc04ae33fe5bd.webp" alt="Animation of a vision-language model at work: a few frames are picked from a video, a vision encoder turns them into tokens, a question adds a few text tokens, a language model reads them all and writes an answer with a timecode." width="1158" height="651" style="object-fit:contain">
+</div>
+<div style="gap:0">
+<div class="rule-q" style="padding-top:16px">
+<p style="font-size:32px;font-weight:400;line-height:1.3">Frames become <b>tokens</b>.<br>A language model<br>reads them.</p>
+</div>
+<div class="fig" style="padding:14px;margin-top:30px;align-items:stretch;gap:12px">
+<img src="img/243c9d1cf790392c57357c7993323b31.png" alt="A dense map of more than one hundred and fifty video-language models released between 2022 and 2024" width="362" height="190" style="object-fit:contain">
+<p class="figcap">150+ of them in three years.<br>One recipe.</p>
+</div>
+</div>
+</div>
+<div class="footrule"></div>
+<p class="foot">Map of video-language models from Tang et al. (2025).</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="sec-cost" class="dark" data-transition="push">
+<div class="band"><img src="img/04c3b994767130bb6c0ed291a85f6bc0.png" alt="" width="1920" height="1080"></div>
+<div class="sec-body" style="width:1300px">
+<p class="sec-num">Part one</p>
+<h2 class="rise" style="font-size:104px">What does it cost<br>to watch a video?</h2>
+<p class="sub rise d2" style="width:1200px;font-size:34px">Start with one. Then try a hundred thousand.</p>
+</div>
+
+</section>
+<section hidden id="one-video">
+<p class="eyebrow">Start with one video</p>
+<h2 style="width:1620px">What a model does with one hour</h2>
+<img class="rise d1" src="img/a9cf39f9c0637538038e4263713c7ecf.png" alt="Five steps. The video: one hour at 25 frames every second. Decode: 90,000 frames to unpack. Sample: 3,600 kept, one per second. Encode: about 900,000 visual tokens. Read: one pass of a language model." width="1664" height="500" style="object-fit:contain;margin-top:56px">
+<p class="lead rise d3" style="margin-top:40px;width:1600px">Every arrow is compute. And that was <b>one</b> hour.</p>
+<div class="footrule"></div>
+<p class="foot">Orders of magnitude for an open vision-language model at a few hundred tokens per frame (Bai et al., 2025). Exact counts depend on model and resolution.</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="scale" data-transition="magic">
+<p class="eyebrow">Now scale it</p>
+<h2 style="width:1620px">Now do it <span class="mark">100,000</span> times</h2>
+<img class="rise d1" src="img/08f4f8bf416e26da10d83925b611710f.png" alt="One hour of video is one percent of the first mark in a field of a thousand marks, each worth 100 hours: 100,000 hours in all, inside the larger dashed outline of a television network's archive. Below: 11 years of nonstop playback, 9 billion frames to decode, about 90 billion tokens to read it all once." width="1664" height="580" style="object-fit:contain;margin-top:48px">
+<div class="footrule"></div>
+<p class="foot">Arithmetic from the previous slide: 100,000 h × 90,000 frames, and × 900,000 tokens. The dashed outline is a sketch of a large broadcaster’s archive, not to scale.</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="frame-budget">
+<p class="eyebrow">So in practice, nobody reads it all</p>
+<h2 style="width:1620px">First, fix a token budget: <span class="mark">2,000</span></h2>
+<div class="rise d1" style="display:flex;flex-direction:row;align-items:center;gap:22px;margin-top:26px;background:#ffffff;border-radius:12px;padding:16px 28px;width:1608px">
+<p style="font-size:24px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6342e8;flex:none">The budget</p>
+<p style="font-size:32px;flex:none"><b>8 frames</b> × 250 tokens per frame = <b class="ac">2,000 tokens</b></p>
+<p style="font-size:25px;color:#5c5c5c;flex:none;margin-left:auto">Real systems: 32–256 frames, still under 8%</p>
+</div>
+<div class="split rise d2" style="margin-top:26px;gap:48px">
+<img src="img/071b71b44768e77e353896aa4af89479.webp" alt="Animation of uniform sampling. A video of eight scenes of different lengths; eight frames are taken at even intervals. Long scenes are sampled twice, three short scenes are never sampled. Eight frames, 2,000 tokens, three of eight scenes never seen." width="1010" height="547" style="object-fit:contain;flex:none">
+<div style="gap:18px">
+<div class="stat" style="flex:none">
+<p class="num">900,000</p>
+<p class="lbl">tokens in the hour</p>
+</div>
+<div class="stat" style="flex:none">
+<p class="num">2,000</p>
+<p class="lbl">the budget the model reads</p>
+</div>
+<div class="stat" style="flex:none">
+<p class="num">0.2%</p>
+<p class="lbl">of the video, picked blind</p>
+</div>
+</div>
+</div>
+<div class="footrule"></div>
+<p class="foot">Uniform sampling: evenly spaced in time, blind to content. The choice of sampler alone moves benchmark scores (Brkic et al., 2025).</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="peek">
+<p class="eyebrow">Our answer</p>
+<h2 style="width:1620px">Same tokens. Better frames.</h2>
+<div class="split rise d1" style="margin-top:40px;gap:44px">
+<img src="img/f0a48791688258b458bce51880cd8b9c.webp" alt="Animation of PEEK on the same eight-scene video. A relevance curve runs over the video; one frame is kept at each peak. Eight frames, 2,000 tokens, every scene seen." width="1010" height="547" style="object-fit:contain;flex:none">
+<div style="gap:0">
+<div class="fig" style="padding:12px">
+<img src="img/3e8e233b67a9675190972b3cecb3b579.gif" alt="A hummingbird on a branch; under the picture, a curve shows the PEEK score of each frame rising and falling as the bird moves" width="586" height="330" style="object-fit:cover;border-radius:6px">
+</div>
+<p style="font-size:32px;font-weight:400;line-height:1.35;margin-top:28px">A tiny model gives every frame a <b>score</b>.<br>We keep the peaks.</p>
+</div>
+</div>
+<div class="footrule"></div>
+<p class="foot">The curve under the hummingbird is the live PEEK score (Steunou et al., 2026).</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="peek-live">
+<p class="eyebrow">Published and open</p>
+<div class="split rise d1" style="margin-top:8px;gap:56px">
+<div style="flex:0 0 800px;gap:0">
+<h2 style="font-size:230px;font-weight:300;line-height:0.95;color:#6342e8;letter-spacing:-0.02em">PEEK</h2>
+<p style="font-size:34px;font-weight:400;line-height:1.3;margin-top:18px"><b>P</b>icking <b>E</b>ssential frames via <b>E</b>fficient <b>K</b>nowledge distillation</p>
+<p style="font-size:26px;line-height:1.4;color:#5c5c5c;margin-top:16px">Steunou, Filali Razzouki, Guetari, El-Yacoubi, Tevissen<br>Télécom SudParis · Moments Lab</p>
+<div style="display:flex;flex-direction:row;gap:36px;align-items:center;margin-top:40px">
+<img src="img/9816d08dfb5a49b56a5c4103c0751b47.png" alt="BMVC 2026, the British Machine Vision Conference" width="272" height="84" style="object-fit:contain">
+<p style="background:#141414;color:#ffffff;border-radius:8px;padding:16px 26px;font-size:27px;font-weight:500">github.com/momentslab/peek</p>
+</div>
+</div>
+<div style="gap:20px">
+<div style="display:flex;flex-direction:row;gap:20px">
+<div class="fig" style="flex:1;padding:10px"><img src="img/84486c7dd97519dea58f98d751eb39ab.gif" alt="A basketball hoop seen from below; the PEEK score curve rises as the ball goes through" width="374" height="210" style="object-fit:cover;border-radius:6px"></div>
+<div class="fig" style="flex:1;padding:10px"><img src="img/f76b3ab126f4321bc2d059303a22313a.gif" alt="A woman firing a confetti cannon; the PEEK score curve peaks as it bursts" width="374" height="210" style="object-fit:cover;border-radius:6px"></div>
+</div>
+<div class="stats">
+<div class="stat"><p class="num">14 / 16</p><p class="lbl">test settings won</p></div>
+<div class="stat"><p class="num">+5%</p><p class="lbl">latency added</p></div>
+</div>
+<div class="fig" style="padding:14px"><img src="img/26d1021f7d89ed0270a9b7bf2f2456c8.png" alt="PEEK overview from the paper: a teacher model scores frames against captions; a small temporal model learns the ranking from visual features; at inference the best frame of each window is kept" width="780" height="186" style="object-fit:contain"></div>
+</div>
+</div>
+<div class="footrule"></div>
+<p class="foot">(Steunou, Filali Razzouki, Guetari, El-Yacoubi, &amp; Tevissen, 2026). Results on ActivityNet Captions.</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="peek-results">
+<p class="eyebrow">The metric that matters</p>
+<h2 style="width:1620px">Fewer tokens is not the goal.<br>Lower <span class="mark">latency</span> is.</h2>
+<img class="rise d1" src="img/d34a3492938f8447bb51a6dadca4e49c.png" alt="Left: latency added by the frame selector, as time added to captioning against uniform sampling. PEEK plus 5 percent, CSTA plus 65 percent, MaxInfo plus 212 percent. Right: a schematic of end-to-end time. With no selector, encode and read. With a heavy selector, far fewer tokens but the selection itself takes so long that the total is no shorter. With a light selector, the total is shorter." width="1664" height="430" style="object-fit:contain;margin-top:40px">
+<div class="rule-q rise d2" style="margin-top:24px;padding-top:16px;width:1664px">
+<p style="font-size:27px"><b class="ac">AutoGaze</b> (NVIDIA, CVPR 2026) reports 4 to 100× fewer visual tokens by choosing image patches one step at a time. Impressive. The question that decides deployment is the selector’s own <b>latency</b>.</p>
+</div>
+<div class="footrule"></div>
+<p class="foot">Left: (Steunou et al., 2026). AutoGaze: (Shi et al., 2026). The right panel is a schematic, not a measurement.</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="nvidia">
+<p class="eyebrow">Second lever · make each look lighter · with NVIDIA</p>
+<h2 style="width:1620px">Squeezing open models</h2>
+<img class="rise d1" src="img/da77b46bc52515ce2484074eb1f74303.png" alt="Four panels measured with NVIDIA. Quantized model: 97 to 100 percent of accuracy kept from 2B to 122B parameters (92 percent at 0.8B), Qwen3.5-VL over 8 benchmarks. KV cache quantization: concurrent requests on the same GPU rise from 142 to 258, plus 82 percent. Throughput on video: requests per second rise 67 percent for Qwen3.5-4B with 32 users, at 1, 6 and 12 frames per request. Token pruning: half the video tokens, 485 instead of 875, with the same 65.5 percent accuracy on TempCompass after retraining." width="1664" height="580" style="object-fit:contain;margin-top:30px">
+<p class="lead rise d3" style="margin-top:26px;width:1620px">But compression alone does not predict <b class="ac">end-to-end latency</b>. Measure the whole serving stack.</p>
+<div class="footrule"></div>
+<p class="foot">Four separate studies with NVIDIA on open Qwen3.5 models: model size, recipe and benchmark differ per panel (Moments Lab Research &amp; NVIDIA, 2026).</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="describe">
+<p class="eyebrow">What all that efficiency makes possible</p>
+<h2 style="width:1620px">Describe everything, once</h2>
+<div class="split rise d1" style="margin-top:36px;gap:48px;align-items:center">
+<div class="fig" style="flex:0 0 960px;padding:18px;background:#141414">
+<img src="img/a49f062a9f7ad3101b758184003b2489.gif" alt="A video player beside a panel of sequences; each row is a thumbnail, a timecode and one sentence describing what happens at that point in the footage" width="924" height="506" style="object-fit:contain;border-radius:6px">
+</div>
+<img src="img/32c4a3ccbf93399119f578308877d30d.png" alt="A tree. At the bottom, eight shots, each with its own short description. They group into three sequences, each with a description. The sequences roll up into one summary of the whole video. Described from the bottom up, at ingest." width="617" height="540" style="object-fit:contain;flex:none">
+</div>
+<p class="lead rise d3" style="margin-top:26px;width:1620px">Text became the index of the archive. Searchable, quotable, <b>checkable</b>.</p>
+<div class="footrule"></div>
+<p class="foot">Interface shown is illustrative. Footage: Apollo 11 press conference, public domain.</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="sec-turn" class="dark" data-transition="push">
+<div class="band"><img src="img/04c3b994767130bb6c0ed291a85f6bc0.png" alt="" width="1920" height="1080"></div>
+<div class="sec-body" style="width:1300px">
+<p class="sec-num">Part two</p>
+<h2 class="rise" style="font-size:96px">What if the model chose<br>what to watch <i>after</i><br>hearing the question?</h2>
+<p class="sub rise d2" style="width:1250px;font-size:34px">PEEK chooses frames before anyone asks. Now let the question decide.</p>
+</div>
+
+</section>
+<section hidden id="agent-loop">
+<p class="eyebrow">Agentic video understanding</p>
+<h2 style="width:1620px">One pass becomes a loop</h2>
+<div class="split rise d1" style="margin-top:36px;gap:48px;align-items:center">
+<img src="img/4d921e5532f3ba949e2f1a29ce9c0bb0.webp" alt="Animation of an agent answering a question about a one-hour video. It hears the question, chooses one scene, looks at two frames and finds nothing. It looks again at another scene, finds the moment, and answers with a timecode and a clip. 1,000 tokens spent out of 900,000." width="1150" height="623" style="object-fit:contain;flex:none">
+<div style="gap:0">
+<div class="rule-q" style="padding-top:18px">
+<p style="font-size:32px;font-weight:400;line-height:1.3">Compute spent <b>after</b> the question, not before it.</p>
+</div>
+<div class="rule" style="margin-top:36px;padding-top:18px">
+<p style="font-size:32px;font-weight:400;line-height:1.3">And it gets a <b>second look</b>.</p>
+</div>
+<div class="rule" style="margin-top:36px;padding-top:18px;border-top-color:#d6d2cc">
+<p style="font-size:28px;color:#5c5c5c;line-height:1.35">The price: each look is a model call, in sequence. Latency now depends on how soon it can stop.</p>
+</div>
+</div>
+</div>
+<div class="footrule"></div>
+<p class="foot">“Agentic” here means only this: the system picks the frames, the modality and the moment to stop.</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="pioneers">
+<p class="eyebrow">Where the idea comes from</p>
+<h2 style="width:1664px;font-size:60px">2024: we introduced <span class="ac">video library question answering</span>.<br>2026: Google introduced agentic video understanding.</h2>
+<img class="rise d1" src="img/db2067062f7ab3aefa6a321941219de8.png" alt="A timeline. 2024, Moments Lab at IEEE HSI: the VLQA architecture, video library question answering — find the right footage in the whole library, then answer. 2026, Google: agentic video understanding in Gemini — the model decides what to watch, how fast and through which modality." width="1664" height="580" style="object-fit:contain;margin-top:30px">
+<div class="footrule"></div>
+<p class="foot">(Tevissen, Guetari, &amp; Petitpont, 2024; Google, 2026). Google reports 88% fewer tokens and +7% accuracy on Flash-class models. Concurrent agent work: VideoAgent (Wang et al., 2024).</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="moments">
+<p class="eyebrow">Our agent stack</p>
+<h2 style="width:1620px">Moments on demand</h2>
+<img class="rise d1" src="img/28b75ec79f2dd7f409fd06ebca037821.png" alt="Five steps. Ask, in plain words. Search the whole library with a lightweight index, in seconds. Describe on demand: a small, fast model looks only there. Answer with proof: timecode, frame, playable clip. Remember for next time: the description is kept." width="1664" height="400" style="object-fit:contain;margin-top:26px">
+<div class="split rise d2" style="margin-top:22px;gap:48px;align-items:center">
+<div class="fig" style="flex:0 0 428px;padding:14px;background:#141414">
+<img src="img/be430a5f9045dcc1f673e5abfc47f287.png" alt="An agent conversation: the user asks for a clip; the agent answers with the episode, a thumbnail, a timecode and a one-line description of the moment" width="400" height="240" style="object-fit:cover;border-radius:6px">
+</div>
+<div>
+<p style="font-size:38px;font-weight:400;line-height:1.3">The archive gets richer <b>where it is used</b> —<br>and no compute is spent where it is not.</p>
+</div>
+</div>
+<div class="footrule"></div>
+<p class="foot">The index is built once at ingest with embeddings: far lighter than a language model writing about every hour. Interface shown is illustrative.</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="bac">
+<p class="eyebrow">What comes next · 1 of 3 · Who</p>
+<h2 style="width:1620px">Knowing <span class="ac">who</span> is in the moment</h2>
+<img class="rise d1" src="img/0fa228330ff1fef4d32c6cc5d4ed73b2.png" alt="Four frames of a movie shot with a labelled box on each known face. Above, the caption models write today: a man kisses a woman next to a car while someone watches. Below, once the model is told who is where: Cam Gigandet kisses Minka Kelly while Leighton Meester watches from the car." width="1664" height="420" style="object-fit:contain;margin-top:36px">
+<div class="stats rise d2" style="margin-top:34px">
+<div class="stat"><p class="num">93%</p><p class="lbl">“who did what?”: our 8B open model, trained on captions only</p></div>
+<div class="stat"><p class="num">86%</p><p class="lbl">open 235B model (22B active), same boxes</p></div>
+<div class="stat"><p class="num">97%</p><p class="lbl">GPT-5.6 Sol, closed, same boxes</p></div>
+</div>
+<div class="footrule"></div>
+<p class="foot">Filali Razzouki et al. (2026), <i>Beyond Anonymous Captions</i>. 750 movie shots and 3,000 questions, checked by hand.</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="wall-bias">
+<p class="eyebrow">What comes next · 2 of 3 · Whose</p>
+<h2 style="width:1620px">An index is an editorial act</h2>
+<img class="rise d1" src="img/260cc22ea301b243df9ce0dfe8697a18.png" alt="Three panels. Whose faces: recognition is uneven — some faces are found, others missed; missed more often means found less often. Whose words: transcription is uneven — parts of the transcript are marked inaudible; accents and small languages degrade first. Whose framing: description carries a view — the same picture captioned a crowd or a protest; the model picks one, silently, at scale." width="1664" height="420" style="object-fit:contain;margin-top:48px">
+<p class="lead rise d3" style="margin-top:32px;width:1620px">So the system must show its evidence. Not because that is more accurate — because it is <b class="ac">contestable</b>.</p>
+<div class="footrule"></div>
+<p class="foot">Stated as an open problem. No benchmark result is claimed on this slide; the pictures are illustrations.</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="world-models">
+<p class="eyebrow">What comes next · 3 of 3 · What happens next</p>
+<h2 style="width:1620px">From describing to <span class="ac">predicting</span></h2>
+<img class="rise d1" src="img/77176b28e7a945bf60c46eb11aa1f6d1.png" alt="A strip of eight frames from a video and, under it, a model's prediction error over time: low and steady while the scene unfolds as expected, then one sharp peak where something unexpected happens, marked: it did not see this coming, a moment worth finding." width="1664" height="350" style="object-fit:contain;margin-top:56px">
+<p class="lead rise d3" style="margin-top:48px;width:1620px">World models learn how a scene usually unfolds. <b>Where their prediction fails</b> may be exactly where the moment is.</p>
+<div class="footrule"></div>
+<p class="foot">A direction, not a result. World models as predictors in representation space (LeCun, 2026). The curve is an illustration.</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="takeaways" data-transition="push">
+<p class="eyebrow">If you remember nothing else</p>
+<h2 style="width:1620px">Three things</h2>
+<div class="tk rise d1" style="margin-top:64px;gap:34px">
+<div class="tkrow" style="padding-top:30px">
+<p class="n" style="font-size:56px;width:84px">01</p>
+<div class="t" style="font-size:44px;font-weight:400;line-height:1.2">Watching video is a <b style="font-weight:600">compute</b> problem before it is an intelligence problem.</div>
+</div>
+<div class="tkrow" style="padding-top:30px">
+<p class="n" style="font-size:56px;width:84px">02</p>
+<div class="t" style="font-size:44px;font-weight:400;line-height:1.2">Spend the compute <b style="font-weight:600">after the question</b>, not before it.</div>
+</div>
+<div class="tkrow" style="padding-top:30px">
+<p class="n" style="font-size:56px;width:84px">03</p>
+<div class="t" style="font-size:44px;font-weight:400;line-height:1.2">Next: know <b style="font-weight:600">who</b> is in the moment, and always <b style="font-weight:600">show where it looked</b>.</div>
+</div>
+</div>
+<div class="footrule"></div>
+<p class="foot">Argue with any of these — I would rather be corrected in the hallway than agreed with on stage.</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="references">
+<p class="eyebrow">References · APA 7th</p>
+<h2 style="width:1620px;font-size:56px">References</h2>
+<div class="split rise d1" style="margin-top:32px;gap:56px">
+<div style="gap:0">
+<p style="font-size:18px;line-height:1.4">Bai, S., Chen, K., Liu, X., Wang, J., Ge, W., Song, S., Dang, K., Wang, P., Wang, S., Tang, J., &amp; Zhong, H. (2025). <i>Qwen2.5-VL technical report</i> (arXiv:2502.13923). arXiv.</p>
+<p style="font-size:18px;line-height:1.4;margin-top:11px">Brkic, M., Filali Razzouki, A., Tevissen, Y., Guetari, K., &amp; El Yacoubi, M. A. (2025). <i>Frame sampling strategies matter: A benchmark for small vision language models</i> (arXiv:2509.14769). arXiv.</p>
+<p style="font-size:18px;line-height:1.4;margin-top:11px">Filali Razzouki, A., Steunou, K., Guetari, K., Kling, T., El-Yacoubi, M. A., &amp; Tevissen, Y. (2026). <i>Beyond anonymous captions: Grounding character identity in video captioning and question answering</i> (arXiv:2610.10163). arXiv.</p>
+<p style="font-size:18px;line-height:1.4;margin-top:11px">Gibson, J. J. (1950). <i>The perception of the visual world</i>. Houghton Mifflin.</p>
+<p style="font-size:18px;line-height:1.4;margin-top:11px">Google. (2026, September 1). <i>Introducing agentic video understanding with Gemini</i>. The Keyword. https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-agentic-video-in-gemini/</p>
+<p style="font-size:18px;line-height:1.4;margin-top:11px">Horn, B. K. P., &amp; Schunck, B. G. (1981). Determining optical flow. <i>Artificial Intelligence, 17</i>(1–3), 185–203.</p>
+<p style="font-size:18px;line-height:1.4;margin-top:11px">Karpathy, A., Toderici, G., Shetty, S., Leung, T., Sukthankar, R., &amp; Fei-Fei, L. (2014). Large-scale video classification with convolutional neural networks. In <i>Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition</i> (pp. 1725–1732).</p>
+<p style="font-size:18px;line-height:1.4;margin-top:11px">LeCun, Y. (2026, October 29). <i>World models: Enabling the next AI revolution</i> [Keynote presentation]. AI at 70: What Must Remain Human?, Dartmouth College, Hanover, NH, United States.</p>
+</div>
+<div style="gap:0">
+<p style="font-size:18px;line-height:1.4">Moments Lab Research &amp; NVIDIA. (2026). <i>Quantization and token pruning of open vision-language models</i> [Unpublished joint studies].</p>
+<p style="font-size:18px;line-height:1.4;margin-top:11px">Radford, A., Kim, J. W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., Sastry, G., Askell, A., Mishkin, P., Clark, J., Krueger, G., &amp; Sutskever, I. (2021). Learning transferable visual models from natural language supervision. In <i>Proceedings of the 38th International Conference on Machine Learning</i> (pp. 8748–8763).</p>
+<p style="font-size:18px;line-height:1.4;margin-top:11px">Schuldt, C., Laptev, I., &amp; Caputo, B. (2004). Recognizing human actions: A local SVM approach. In <i>Proceedings of the 17th International Conference on Pattern Recognition</i> (Vol. 3, pp. 32–36). IEEE.</p>
+<p style="font-size:18px;line-height:1.4;margin-top:11px">Shi, B., et al. (2026). Attend before attention: Efficient and scalable video understanding via autoregressive gazing (arXiv:2603.12254). In <i>Proceedings of CVPR</i>. <span style="color:#6342e8">[complete the author list]</span></p>
+<p style="font-size:18px;line-height:1.4;margin-top:11px">Steunou, K., Filali Razzouki, A., Guetari, K., El-Yacoubi, M. A., &amp; Tevissen, Y. (2026). PEEK: Picking essential frames via efficient knowledge distillation. In <i>Proceedings of the British Machine Vision Conference</i>.</p>
+<p style="font-size:18px;line-height:1.4;margin-top:11px">Tang, Y., et al. (2025). Video understanding with large language models: A survey. <i>IEEE Transactions on Circuits and Systems for Video Technology</i>. <span style="color:#6342e8">[complete the author list]</span></p>
+<p style="font-size:18px;line-height:1.4;margin-top:11px">Tevissen, Y., Guetari, K., &amp; Petitpont, F. (2024). Towards retrieval augmented generation over large video libraries. In <i>2024 16th International Conference on Human System Interaction (HSI)</i> (pp. 1–4). IEEE.</p>
+<p style="font-size:18px;line-height:1.4;margin-top:11px">Wang, X., Zhang, Y., Zohar, O., &amp; Yeung-Levy, S. (2024). VideoAgent: Long-form video understanding with large language model as agent. In <i>Computer Vision – ECCV 2024</i>. Springer.</p>
+</div>
+</div>
+<div class="footrule"></div>
+<p class="foot">PEEK code and checkpoint: github.com/momentslab/peek · research.momentslab.com</p>
+<p class="pageno"></p>
+
+</section>
+<section hidden id="thanks" class="dark">
+<img class="cover-mark" src="img/01d7740dc7f28770610afabe9fd52243.svg" alt="Moments Lab" width="301" height="42">
+<div style="position:absolute;left:128px;top:270px;width:1250px;display:flex;flex-direction:column;gap:30px">
+<h2 class="rise" style="font-size:88px">Thank you</h2>
+<p class="sub" style="width:1220px;font-size:32px">None of this is mine. It is the work of the people below, at Moments Lab, at Télécom SudParis — SAMOVAR, and at NVIDIA.</p>
+<div class="team rise d2" style="margin-top:6px">
+<p class="chip" style="background:#262626;color:#ffffff;font-size:27px">Killian Steunou</p>
+<p class="chip" style="background:#262626;color:#ffffff;font-size:27px">Khalil Guetari</p>
+<p class="chip" style="background:#262626;color:#ffffff;font-size:27px">Dr. Anas Filali Razzouki</p>
+<p class="chip" style="background:#262626;color:#ffffff;font-size:27px">Marija Brkic</p>
+<p class="chip" style="background:#262626;color:#ffffff;font-size:27px">Thomas Kling</p>
+<p class="chip" style="background:#262626;color:#ffffff;font-size:27px">Thibault Chassagnette</p>
+<p class="chip" style="background:#262626;color:#ffffff;font-size:27px">Frédéric Petitpont</p>
+<p class="chip" style="background:#262626;color:#ffffff;font-size:27px">Prof. Mounîm A. El-Yacoubi</p>
+<p class="chip" style="background:#262626;color:#ffffff;font-size:27px">Maxime Pariente</p>
+<p class="chip" style="background:#262626;color:#ffffff;font-size:27px">Dr. Tanveer Hannan</p>
+</div>
+</div>
+<div class="rise d2" style="position:absolute;left:1476px;top:270px;width:316px;background:#ffffff;border-radius:12px;padding:22px 22px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;align-items:center">
+<img src="img/d375f5f2d7bed74681c027fbc65ab642.png" alt="QR code to rate this talk on the FOST feedback page" width="272" height="272" style="object-fit:contain">
+<p style="font-size:25px;font-weight:600;color:#141414;line-height:1.2">Feedback on this talk</p>
+</div>
+<div style="position:absolute;left:128px;bottom:118px;width:1664px;display:flex;gap:64px;align-items:baseline">
+<p style="font-size:36px;color:#e4ff77;font-weight:500">yannis@momentslab.com</p>
+<p style="font-size:36px;color:#ffffff">research.momentslab.com</p>
+<p style="font-size:36px;color:#ffffff">github.com/momentslab/peek</p>
+</div>
+
+</section>
+</main></div>
+<nav id="bar" aria-label="Slide controls">
+<a href="/blog/#talks">Back to talks</a>
+<button type="button" id="prev" aria-label="Previous slide">&#8592;</button>
+<span id="count"></span>
+<button type="button" id="next" aria-label="Next slide">&#8594;</button>
+<button type="button" id="full">Full screen</button>
+</nav>
+<script>
+(() => {
+  const stage = document.getElementById("stage");
+  const S = [...stage.children];
+  const count = document.getElementById("count");
+  let i = -1;
+  S.forEach(s => s.removeAttribute("hidden"));
+  function fit() {
+    const v = document.getElementById("view");
+    const k = Math.min(v.clientWidth / 1920, v.clientHeight / 1080);
+    stage.style.transform = `scale(${k}) translate(-50%, -50%)`;
+  }
+  function restart(s) {
+    s.classList.remove("play");
+    void s.offsetWidth;
+    s.classList.add("play");
+    s.querySelectorAll("img").forEach(im => {
+      if (/\.(gif|webp)$/.test(im.getAttribute("src"))) { const u = im.src; im.src = ""; im.src = u; }
+    });
+  }
+  function go(n, instant) {
+    n = Math.max(0, Math.min(S.length - 1, n));
+    if (n === i) return;
+    const prev = S[i], next = S[n], back = n < i;
+    const fx = prev && !instant ? ((back ? prev : next).dataset.transition || "") : "";
+    const kind = fx === "push" ? "push" : fx ? "fade" : "";
+    S.forEach(s => s.classList.remove("on", "out", "fx-fade-in", "fx-fade-out", "fx-push-in", "fx-push-out", "back"));
+    if (prev && kind) {
+      prev.classList.add("out", `fx-${kind}-out`);
+      next.classList.add(`fx-${kind}-in`);
+      if (back) { prev.classList.add("back"); next.classList.add("back"); }
+      setTimeout(() => prev.classList.remove("out"), 600);
+    }
+    next.classList.add("on");
+    restart(next);
+    i = n;
+    count.textContent = `${n + 1} / ${S.length}`;
+    history.replaceState(null, "", `#${n + 1}`);
+    document.title = `${n + 1}. From Motion Analysis to Agentic Video Understanding - Yannis Tevissen`;
+  }
+  addEventListener("keydown", e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); go(i + 1); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); go(i - 1); }
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(S.length - 1);
+    else if (e.key === "f" || e.key === "F") toggleFull();
+  });
+  stage.addEventListener("click", e => {
+    if (e.target.closest("a")) return;
+    go(e.clientX < document.documentElement.clientWidth / 3 ? i - 1 : i + 1);
+  });
+  let x0 = null;
+  addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+  });
+  function toggleFull() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.();
+  }
+  document.getElementById("prev").onclick = () => go(i - 1);
+  document.getElementById("next").onclick = () => go(i + 1);
+  document.getElementById("full").onclick = toggleFull;
+  addEventListener("resize", fit);
+  addEventListener("hashchange", () => {
+    const n = parseInt(location.hash.slice(1), 10);
+    if (Number.isFinite(n)) go(n - 1, true);
+  });
+  fit();
+  const h = parseInt(location.hash.slice(1), 10);
+  go(Number.isFinite(h) ? h - 1 : 0, true);
+})();
+</script>
+</body>
+</html>

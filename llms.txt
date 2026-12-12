@@ -20,6 +20,7 @@ Canonical URL: https://yannistevissen.fr/
 - [About](https://yannistevissen.fr/): Hero, research pillars, selected work, bio, press, contact.
 - [Research](https://yannistevissen.fr/research/): Research statement, pillars, curated selected work, reviewing, teaching, and full publication list (anchor `#publications`).
 - [Blog & Press](https://yannistevissen.fr/blog/): Technical notes and prototypes, press coverage, interviews, and public talks.
+- [GenerationAI Paris 2026 slides](https://yannistevissen.fr/slides/generationai-2026/): "From Motion Analysis to Agentic Video Understanding", the animated slides of the 2 December 2026 talk.
 - [CV](https://yannistevissen.fr/cv/): Education, awards, entrepreneurship, board roles, open-source projects. PDF: /assets/cv/CV_YannisTevissen_en.pdf
 - [Contact](https://yannistevissen.fr/contact/): Email and external profiles.
 
