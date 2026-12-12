@@ -9,7 +9,7 @@ export interface SecondaryLink {
 interface Props {
   showContact?: boolean;
   footerId?: string | null;
-  /** Override the default set of "Research · Publications · Artifacts · Blog & Advocacy" links. */
+  /** Override the default set of "Research, Publications, Artifacts, Blog & Advocacy" links. */
   secondaryLinks?: readonly SecondaryLink[];
 }
 
@@ -26,7 +26,8 @@ const { showContact = true, footerId = "contact", secondaryLinks = FOOTER_SECOND
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           </p>
           <p class="footer-contact-links">
-            <a href="/contact/">More options</a> · <a href={SITE.cvPath}>CV (PDF)</a>
+            <a href="/contact/">More options</a>
+            <a href={SITE.cvPath}>CV (PDF)</a>
           </p>
         </div>
       )
@@ -40,7 +41,6 @@ const { showContact = true, footerId = "contact", secondaryLinks = FOOTER_SECOND
         {
           secondaryLinks.map((link, idx) => (
             <>
-              {idx > 0 && " · "}
               <a href={link.href}>{link.label}</a>
             </>
           ))

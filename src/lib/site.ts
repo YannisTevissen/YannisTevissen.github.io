@@ -11,6 +11,52 @@ export const SITE = {
   cvPath: "/assets/cv/CV_YannisTevissen_en.pdf",
 } as const;
 
+/** schema.org Person for the home page and the resume. `sameAs` lists only profiles checked to be his. */
+export const PERSON_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Yannis Tevissen",
+  url: "https://yannistevissen.fr/",
+  jobTitle: "Head of Research",
+  worksFor: {
+    "@type": "Organization",
+    name: "Moments Lab",
+    url: "https://momentslab.com",
+  },
+  affiliation: {
+    "@type": "ResearchOrganization",
+    name: "SAMOVAR, Télécom SudParis, Institut Polytechnique de Paris",
+    url: "https://samovar.telecom-sudparis.eu/",
+  },
+  sameAs: [
+    "https://scholar.google.com/citations?user=jEnK4FIAAAAJ",
+    "https://www.linkedin.com/in/yannis-tevissen",
+    "https://github.com/YannisTevissen",
+    "https://huggingface.co/YannisTevissen",
+    "https://bsky.app/profile/yannistevissen.fr",
+    "https://x.com/yannistevissen",
+    "https://dblp.org/pid/338/0007.html",
+    "https://www.semanticscholar.org/author/2202022815",
+  ],
+  email: "mailto:contact@yannistevissen.fr",
+  image: "https://yannistevissen.fr/assets/img/profile.png",
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Institut Polytechnique de Paris",
+  },
+  knowsAbout: [
+    "Multimodal retrieval",
+    "Multimodal reasoning",
+    "Video indexing",
+    "Frame selection",
+    "Large-scale video data",
+    "AI fairness",
+    "Speaker diarization",
+    "Accessibility and assistive technology",
+    "AI for science",
+  ],
+} as const;
+
 export type NavChild = {
   href: string;
   label: string;

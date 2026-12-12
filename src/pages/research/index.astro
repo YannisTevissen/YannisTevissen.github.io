@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
-const title = "Research - Yannis Tevissen";
+const title = "Video understanding and AI fairness research - Yannis Tevissen";
 const description =
-  "Research on reliable multimodal learning when evidence is long, incomplete, or unevenly represented — over long-form video, and in capability-conditioned accessibility and AI4Science settings.";
+  "Publications, datasets and code on multimodal learning when evidence is long, incomplete or unevenly represented: frame selection and retrieval over long-form video, fairness in speaker diarization, and disability representation in image generation.";
 const keywords =
   "Yannis Tevissen research, multimodal learning, video retrieval, frame sampling, capability-conditioned accessibility, open SMA datasets, teaching, mentoring";
 const footerSecondaryLinks = [
@@ -138,8 +138,8 @@ type Course = {
 
 const teaching: Course[] = [
   {
-    name: "Speaker Diarization — Guest lecture",
-    meta: "2024 · Télécom SudParis, graduate course on multimodal speech and speaker recognition",
+    name: "Speaker diarization guest lecture",
+    meta: "2024, Télécom SudParis, graduate course on multimodal speech and speaker recognition",
     summary:
       "Diarization pipelines, multi-stream voice activity detection, evaluation, and fairness in real-world recording conditions.",
   },
@@ -197,12 +197,34 @@ const mentees: Mentee[] = [
         <p class="page-lede" style="margin-top: 0.5rem">
           Recent work is on multimodal retrieval and reasoning over video. The earlier papers are on multimodal speech
           processing, robustness, and fairness, and those questions carried over. Citation counts are on
-          <a href="https://scholar.google.com/citations?user=jEnK4FIAAAAJ">Google Scholar</a>; code, datasets, and demos
+          <a href="https://scholar.google.com/citations?user=jEnK4FIAAAAJ">Google Scholar</a>, and the record is also
+          indexed on <a href="https://dblp.org/pid/338/0007.html">DBLP</a> and
+          <a href="https://www.semanticscholar.org/author/2202022815">Semantic Scholar</a>. Code, datasets, and demos
           are under <a href="#artifacts">Artifacts</a>.
         </p>
 
         <h3 class="pub-year">2026</h3>
         <ul class="pub-list">
+          <li class="pub-item" id="cast">
+            <span class="tag">Video retrieval</span>
+            <span class="role-badge">Co-author</span>
+            <p class="pub-title">Identity-Conditioned Video Retrieval from Reference Photos and Descriptions</p>
+            <p class="pub-meta">
+              Anas Filali Razzouki, Killian Steunou, Khalil Guetari, Thomas Kling, Yannis Tevissen, Mounîm A. El Yacoubi<br
+              />Preprint, arXiv:2611.36000, <a href="https://arxiv.org/abs/2611.36000">arXiv</a>
+            </p>
+          </li>
+          <li class="pub-item" id="beyond-anonymous-captions">
+            <span class="tag">Video understanding</span>
+            <span class="role-badge">Last author</span>
+            <p class="pub-title">
+              Beyond Anonymous Captions: Grounding Character Identity in Video Captioning and Question Answering
+            </p>
+            <p class="pub-meta">
+              Anas Filali Razzouki, Killian Steunou, Khalil Guetari, Thomas Kling, Mounîm A. El Yacoubi, Yannis Tevissen<br
+              />Preprint, arXiv:2610.10163, <a href="https://arxiv.org/abs/2610.10163">arXiv</a>
+            </p>
+          </li>
           <li class="pub-item has-thumb">
             <span class="thumb">
               <img src="/assets/img/items/pub_videollm_efficiency.svg" alt="" width="160" height="100" loading="lazy" />
@@ -215,8 +237,9 @@ const mentees: Mentee[] = [
                 LLMs
               </p>
               <p class="pub-meta">
-                Killian Steunou, Yannis Tevissen, Mounîm A. El Yacoubi · Survey · arXiv:2609.10355 ·
-                <a href="https://arxiv.org/abs/2609.10355">arXiv</a>
+                Killian Steunou, Yannis Tevissen, Mounîm A. El Yacoubi<br />Survey, arXiv:2609.10355, <a
+                  href="https://arxiv.org/abs/2609.10355">arXiv</a
+                >
               </p>
               <div class="artifact-links" aria-label="Artifacts for the VideoLLM efficiency survey">
                 <a href="https://github.com/momentslab/awesome-efficient-videollm">Paper list</a>
@@ -233,9 +256,8 @@ const mentees: Mentee[] = [
               <span class="role-badge">Last author</span>
               <p class="pub-title">PEEK: Picking Essential frames via Efficient Knowledge distillation</p>
               <p class="pub-meta">
-                Killian Steunou, Anas Filali Razzouki, Khalil Guetari, Mounim A. El Yacoubi, Yannis Tevissen · BMVC 2026
-                · arXiv:2605.31029 ·
-                <a href="https://arxiv.org/abs/2605.31029">arXiv</a>
+                Killian Steunou, Anas Filali Razzouki, Khalil Guetari, Mounim A. El Yacoubi, Yannis Tevissen<br />BMVC
+                2026, arXiv:2605.31029, <a href="https://arxiv.org/abs/2605.31029">arXiv</a>
               </p>
               <div class="artifact-links" aria-label="Artifacts for PEEK">
                 <a href="https://github.com/momentslab/peek">Code</a>
@@ -257,9 +279,8 @@ const mentees: Mentee[] = [
               <span class="role-badge">Co-author</span>
               <p class="pub-title">Frame Sampling Strategies Matter: A Benchmark for small vision language models</p>
               <p class="pub-meta">
-                Marija Brkic, Anas Filali Razzouki, Yannis Tevissen, Khalil Guetari, Mounim A. El Yacoubi ·
-                arXiv:2509.14769 ·
-                <a href="https://arxiv.org/abs/2509.14769">arXiv</a>
+                Marija Brkic, Anas Filali Razzouki, Yannis Tevissen, Khalil Guetari, Mounim A. El Yacoubi<br
+                />arXiv:2509.14769, <a href="https://arxiv.org/abs/2509.14769">arXiv</a>
               </p>
               <div class="artifact-links" aria-label="Artifacts for Frame Sampling Strategies Matter">
                 <a href="https://github.com/momentslab/frame-sampling">Code</a>
@@ -285,7 +306,7 @@ const mentees: Mentee[] = [
                 Computer-based platforms and methods for efficient AI-based digital video shot indexing
               </p>
               <p class="pub-meta">
-                Frédéric Petitpont, Philippe Petitpont, Yannis Tevissen, Khalil Guetari · US Patent 12,288,377 · Apr
+                Frédéric Petitpont, Philippe Petitpont, Yannis Tevissen, Khalil Guetari<br />US Patent 12,288,377, Apr
                 2025
               </p>
               <div class="artifact-links" aria-label="Artifacts for AI-based digital video shot indexing">
@@ -308,7 +329,7 @@ const mentees: Mentee[] = [
                 Systems and methods for AI generation of image captions enriched with multiple AI modalities
               </p>
               <p class="pub-meta">
-                Frédéric Petitpont, Yannis Tevissen, Khalil Guetari · US Patent 12,148,233 · Nov 2024
+                Frédéric Petitpont, Yannis Tevissen, Khalil Guetari<br />US Patent 12,148,233, Nov 2024
               </p>
               <div class="artifact-links" aria-label="Artifacts for AI-generated image captions patent">
                 <a href="https://patents.justia.com/patent/12148233">Patent record</a>
@@ -324,7 +345,7 @@ const mentees: Mentee[] = [
               <span class="role-badge">First author</span>
               <p class="pub-title">Towards Retrieval Augmented Generation over Large Video Libraries</p>
               <p class="pub-meta">
-                Yannis Tevissen, Khalil Guetari, Frédéric Petitpont · HSI 2024 · Best Presentation Paper
+                Yannis Tevissen, Khalil Guetari, Frédéric Petitpont<br />HSI 2024, Best Presentation Paper
               </p>
               <div
                 class="artifact-links"
@@ -346,8 +367,7 @@ const mentees: Mentee[] = [
               <span class="role-badge">Sole author</span>
               <p class="pub-title">Disability Representations: Finding Biases in Automatic Image Generation</p>
               <p class="pub-meta">
-                Yannis Tevissen · CVPR 2024 Workshop AVA ·
-                <a href="https://arxiv.org/abs/2406.14993">arXiv</a>
+                Yannis Tevissen<br />CVPR 2024 Workshop AVA, <a href="https://arxiv.org/abs/2406.14993">arXiv</a>
               </p>
               <div class="artifact-links" aria-label="Artifacts for Disability Representations paper">
                 <a href="https://huggingface.co/papers/2406.14993">Hugging Face</a>
@@ -363,8 +383,9 @@ const mentees: Mentee[] = [
               <span class="role-badge">Co-author</span>
               <p class="pub-title">Multimodal Chaptering for Long-Form TV Newscast Video</p>
               <p class="pub-meta">
-                Khalil Guetari, Yannis Tevissen, Frédéric Petitpont · 2024 ·
-                <a href="https://arxiv.org/abs/2406.17590">arXiv</a>
+                Khalil Guetari, Yannis Tevissen, Frédéric Petitpont<br />2024, <a
+                  href="https://arxiv.org/abs/2406.17590">arXiv</a
+                >
               </p>
               <div
                 class="artifact-links"
@@ -386,8 +407,8 @@ const mentees: Mentee[] = [
               <span class="role-badge">First author</span>
               <p class="pub-title">Inserting Faces inside Captions: Image Captioning with Attention Guided Merging</p>
               <p class="pub-meta">
-                Yannis Tevissen, Khalil Guetari, Marine Tassel, Erwan Kerleroux, Frédéric Petitpont · arXiv:2405.02305 ·
-                <a href="https://arxiv.org/abs/2405.02305">arXiv</a>
+                Yannis Tevissen, Khalil Guetari, Marine Tassel, Erwan Kerleroux, Frédéric Petitpont<br
+                />arXiv:2405.02305, <a href="https://arxiv.org/abs/2405.02305">arXiv</a>
               </p>
               <div class="artifact-links" aria-label="Artifacts for Inserting Faces inside Captions">
                 <a href="https://huggingface.co/papers/2405.02305">Hugging Face</a>
@@ -407,8 +428,7 @@ const mentees: Mentee[] = [
                 Beyond
               </p>
               <p class="pub-meta">
-                Gérard Chollet et al. · IHIET 2024 ·
-                <a href="https://arxiv.org/abs/2401.01146">arXiv</a>
+                Gérard Chollet et al.<br />IHIET 2024, <a href="https://arxiv.org/abs/2401.01146">arXiv</a>
               </p>
             </div>
           </li>
@@ -425,8 +445,9 @@ const mentees: Mentee[] = [
               <span class="role-badge">Sole author</span>
               <p class="pub-title">Diarisation multimodale: vers des modèles robustes et justes en contexte réel</p>
               <p class="pub-meta">
-                Yannis Tevissen · Institut Polytechnique de Paris ·
-                <a href="https://theses.hal.science/tel-04345081">HAL</a>
+                Yannis Tevissen<br />Institut Polytechnique de Paris, <a href="https://theses.hal.science/tel-04345081"
+                  >HAL</a
+                >
               </p>
             </div>
           </li>
@@ -439,8 +460,9 @@ const mentees: Mentee[] = [
               <span class="role-badge">First author</span>
               <p class="pub-title">Détection d'activité vocale Multi-flux pour la Diarisation du locuteur</p>
               <p class="pub-meta">
-                Yannis Tevissen, Jérôme Boudy, Gérard Chollet, Frédéric Petitpont · GRETSI 2023 ·
-                <a href="https://hal.science/hal-04312439">HAL</a>
+                Yannis Tevissen, Jérôme Boudy, Gérard Chollet, Frédéric Petitpont<br />GRETSI 2023, <a
+                  href="https://hal.science/hal-04312439">HAL</a
+                >
               </p>
             </div>
           </li>
@@ -455,8 +477,7 @@ const mentees: Mentee[] = [
                 Home monitoring for frailty detection through sound and speaker diarization analysis
               </p>
               <p class="pub-meta">
-                Yannis Tevissen et al. · JETSAN 2023 ·
-                <a href="https://arxiv.org/abs/2308.08985">arXiv</a>
+                Yannis Tevissen et al.<br />JETSAN 2023, <a href="https://arxiv.org/abs/2308.08985">arXiv</a>
               </p>
             </div>
           </li>
@@ -475,8 +496,9 @@ const mentees: Mentee[] = [
               <span class="role-badge">First author</span>
               <p class="pub-title">Towards measuring and scoring speaker diarization fairness</p>
               <p class="pub-meta">
-                Yannis Tevissen, Jérôme Boudy, Gérard Chollet, Frédéric Petitpont · arXiv:2302.09991 ·
-                <a href="https://arxiv.org/abs/2302.09991">arXiv</a>
+                Yannis Tevissen, Jérôme Boudy, Gérard Chollet, Frédéric Petitpont<br />arXiv:2302.09991, <a
+                  href="https://arxiv.org/abs/2302.09991">arXiv</a
+                >
               </p>
             </div>
           </li>
@@ -492,7 +514,7 @@ const mentees: Mentee[] = [
               <span class="tag">Speech processing</span>
               <span class="role-badge">First author</span>
               <p class="pub-title">Multi-stream voice activity detection for robust speaker diarization</p>
-              <p class="pub-meta">Yannis Tevissen, Jérôme Boudy, Gérard Chollet · GDR ISIS 2022</p>
+              <p class="pub-meta">Yannis Tevissen, Jérôme Boudy, Gérard Chollet<br />GDR ISIS 2022</p>
             </div>
           </li>
           <li class="pub-item has-thumb">
@@ -506,8 +528,9 @@ const mentees: Mentee[] = [
                 The Newsbridge-Telecom SudParis VoxCeleb Speaker Recognition Challenge 2022 System Description
               </p>
               <p class="pub-meta">
-                Yannis Tevissen, Jérôme Boudy, Frédéric Petitpont · VoxCeleb SRC 2022 Task 4 ·
-                <a href="https://arxiv.org/abs/2301.07491">arXiv</a>
+                Yannis Tevissen, Jérôme Boudy, Frédéric Petitpont<br />VoxCeleb SRC 2022 Task 4, <a
+                  href="https://arxiv.org/abs/2301.07491">arXiv</a
+                >
               </p>
             </div>
           </li>
@@ -557,8 +580,8 @@ const mentees: Mentee[] = [
         }
 
         <p class="section-foot">
-          <a href="https://huggingface.co/YannisTevissen">Hugging Face profile</a> ·
-          <a href="https://github.com/YannisTevissen">GitHub</a> ·
+          <a href="https://huggingface.co/YannisTevissen">Hugging Face profile</a>
+          <a href="https://github.com/YannisTevissen">GitHub</a>
           <a href="#publications">Publications ↑</a>
         </p>
       </section>
@@ -607,8 +630,8 @@ const mentees: Mentee[] = [
           under <a href="#publications">Publications</a>.
         </p>
         <p class="section-foot">
-          <a href="#publications">Publications ↑</a> ·
-          <a href="#artifacts">Artifacts ↑</a> ·
+          <a href="#publications">Publications ↑</a>
+          <a href="#artifacts">Artifacts ↑</a>
           <a href="#teaching">Teaching &amp; mentoring ↑</a>
         </p>
       </section>

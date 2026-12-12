@@ -1,44 +1,27 @@
-# Site design — research lab style
+# Site design
 
-## Intent
+## Direction
 
-Understated, technical, scannable. Reads like a PI / research-lead page, not a marketing site. Use a quiet ivory background, cool slate text, muted blue links, and desaturated pastel surfaces. Motion should support orientation only: no flashy transitions or scroll-jacking.
+- **Product.** A researcher's page that a hiring committee, a collaborator or a journalist reads to judge the work on long video and on fairness and accessibility, and to get in touch.
+- **World.** A video editor's light table: cool daylight grey with a faint green cast from the glass, contact sheets of frames laid on it. The neutral ramp comes from the glass; the paper figures and frames carry the colour.
+- **Accent.** Deep teal (`--accent`, `#0a6b66`) marks a link and nothing else. Labels, badges and headings stay in the ink ramp.
+- **Moment.** The paper figures and frame thumbnails on the home page and under Research, and page titles set large in 700 over 17px body text.
+- **Signature.** The authorship role (first, last, sole author) next to each publication, so a reader can scan it down the list.
 
-## Typography
+## Type
 
-- **Sans:** IBM Plex Sans — UI, body, navigation.
-- **Serif:** IBM Plex Serif — page titles and hero headline only.
-- Load from Google Fonts (single request with italics).
+Atkinson Hyperlegible Next for everything, and Atkinson Hyperlegible Mono for dates, IDs and timecodes. The Braille Institute drew it for low-vision readers, which is the reason it fits a site whose second research line is accessibility. One family: size and weight carry the hierarchy (400 and 500 in text, 600 for rare emphasis, 700 only for page titles).
 
-## Colors
+## Rejected directions
 
-Pastels: `--pastel-lilac`, `--pastel-sage`, `--pastel-dusty-rose`, `--pastel-sky` mixed into pillars, header tint, footer, chips, and secondary blocks. Keep them low saturation so the page reads as academic rather than promotional. **Portrait:** round image in hero — `public/assets/img/profile.png`.
+- **Ink on paper** (warm off-white `#fcfbf9`, near-black, IBM Plex Sans, Serif and Mono). This is the previous look, and it reads as generated.
+- **Dark screening room.** It suits footage, but the site is mostly text, and it was set to light only on 2026-08-07.
 
-| Token             | Role                 |
-| ----------------- | -------------------- |
-| `--color-bg`      | Base + page gradient |
-| `--color-surface` | Cards / hero panel   |
-| `--pastel-*`      | Section tints        |
-| `--color-accent`  | Links                |
+## Rules kept on this site
 
-## Layout
-
-- **Navigation:** primary links are About, Research, Work, Press, Advocacy, CV, and Contact. Blog stays secondary in the footer.
-- **Homepage:** spacious card sections with proximity scroll snapping on desktop and no snap on small screens. Section reveal animations are CSS-only and disabled for reduced-motion users.
-- Single centered column: `--layout-max` + `--layout-gutter` for horizontal inset; `.site-shell` and `.site-shell--wide` share the same width and `margin-inline: auto`.
-- Body copy capped around 68ch for readability; hero and cards span the full column width.
-- Sections separated by spacing and rules, not heavy boxes.
-- Homepage: hero → research focus → selected work → bio → de-emphasized press/talks → contact.
-
-## Components
-
-- **Hero:** Optional round portrait; kicker (role + org); one-line H1; supporting paragraph; text actions (pastel-bordered).
-- **Pillars:** Three equal columns on desktop; stacked on small screens.
-- **Work cards:** Type badge (paper / patent / …) + title + one sentence.
-- **Muted sections:** Smaller type, top border — for talks/media not central to the thesis.
-
-## Do / don’t
-
-- Do use precise technical nouns; avoid hype adjectives.
-- Don’t put blog or personal narrative in the primary nav; link from footer.
-- Don’t use scroll effects that prevent normal reading, keyboard navigation, or reduced-motion preferences.
+- Labels are sentence case. No uppercase tracked micro-labels, and no pills for tags, roles or venues.
+- Metadata is split by commas or line breaks, and rows of links by spacing. No middle dots, and no em dashes in interface text.
+- No background canvas or ambient animation. Motion only supports orientation and respects `prefers-reduced-motion`.
+- Structure comes from rules and spacing, not boxes or shadows.
+- Every text colour clears 4.5:1 on both `--paper` and `--paper-raised`.
+- The resume is real HTML at `/cv/`, with the PDF as a download, so it is indexed and readable on phones.

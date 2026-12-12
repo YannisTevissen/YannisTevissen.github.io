@@ -1,34 +1,278 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { SITE } from "../lib/site";
+import { PERSON_SCHEMA, SITE } from "../lib/site";
 
 const title = "Resume - Yannis Tevissen";
 const description =
-  "Curriculum vitae of Yannis Tevissen, Head of Research at Moments Lab: research leadership, publications, patents, and supervision.";
+  "Resume of Yannis Tevissen, Head of Research at Moments Lab and associate researcher at SAMOVAR, Télécom SudParis: experience, education, publications, patents, teaching and service.";
 const footerSecondaryLinks = [
   { href: "/research/", label: "Research" },
   { href: "/research/#publications", label: "Publications" },
   { href: "/contact/", label: "Contact" },
 ];
+
+// Source: the PDF resume (SITE.cvPath), plus what the site already states
+// (SAMOVAR affiliation, PEEK, service). No phone or private email here.
+
+type Role = {
+  title: string;
+  org: string;
+  href?: string;
+  place?: string;
+  dates: string;
+  summary?: string;
+};
+
+const experience: Role[] = [
+  {
+    title: "Head of Research",
+    org: "Moments Lab",
+    href: "https://momentslab.com",
+    place: "Paris",
+    dates: "Dec 2023 to present",
+    summary:
+      "Sets the research roadmap for multimodal video understanding: vision-language models, retrieval over video libraries, and production AI workflows. Leads model and system architecture for long-form video, from prototype to deployment, and shipped MXT-1, 1.5 and 2. MXT-2 runs workflows that process more than 10,000 long-form videos a month.",
+  },
+  {
+    title: "Associate Researcher",
+    org: "SAMOVAR, Télécom SudParis",
+    href: "https://samovar.telecom-sudparis.eu/",
+    dates: "Current",
+    summary: "Co-supervises PhD work on efficient video understanding.",
+  },
+  {
+    title: "Visiting Lecturer",
+    org: "Télécom SudParis",
+    place: "Évry",
+    dates: "May 2022 to present",
+    summary: "Teaches AI, NLP and speech processing in the DATAPAC master's program.",
+  },
+  {
+    title: "Research Scientist",
+    org: "Moments Lab",
+    place: "Paris",
+    dates: "Aug 2020 to Dec 2023",
+    summary:
+      "Industrial PhD on multimodal speaker diarization, advised by Jérôme Boudy and Gérard Chollet, with research that went into the product.",
+  },
+  {
+    title: "Co-founder and CTO",
+    org: "VocaCoach",
+    place: "Paris",
+    dates: "May 2019 to 2024",
+    summary: "Built a speech training platform on in-house voice AI and took the company to a €1M valuation.",
+  },
+  {
+    title: "Research Intern",
+    org: "Renault Group",
+    place: "Guyancourt",
+    dates: "Jul 2018 to Aug 2018",
+    summary: "Debugged the perception module of autonomous vehicles and studied V2X communications.",
+  },
+];
+
+type Degree = { name: string; school: string; dates: string; href?: string };
+
+const education: Degree[] = [
+  {
+    name: "PhD in Computer Science",
+    school: "Institut Polytechnique de Paris",
+    dates: "2021 to 2023",
+    href: "/research/#thesis",
+  },
+  { name: "MSc in General Engineering", school: "Télécom SudParis", dates: "2017 to 2020" },
+  { name: "MSc in Strategy and Entrepreneurship", school: "IMT Business School", dates: "2019 to 2020" },
+];
+
+type Paper = { title: string; venue: string; role: string; href: string; note?: string };
+
+// A short list for a quick read. The full record stays on /research/#publications.
+const selected: Paper[] = [
+  {
+    title: "PEEK: Picking Essential frames via Efficient Knowledge distillation",
+    venue: "BMVC 2026",
+    role: "Last author",
+    href: "https://arxiv.org/abs/2605.31029",
+  },
+  {
+    title: "Beyond Anonymous Captions: Grounding Character Identity in Video Captioning and Question Answering",
+    venue: "arXiv 2026",
+    role: "Last author",
+    href: "https://arxiv.org/abs/2610.10163",
+  },
+  {
+    title: "Why Is Video Still So Expensive? A Survey of Inference-Efficiency Mechanisms in Video and Audiovisual LLMs",
+    venue: "arXiv 2026",
+    role: "Co-author",
+    href: "https://arxiv.org/abs/2609.10355",
+  },
+  {
+    title: "Towards Retrieval Augmented Generation over Large Video Libraries",
+    venue: "HSI 2024",
+    role: "First author",
+    href: "https://arxiv.org/abs/2406.14938",
+    note: "Best Presentation Paper",
+  },
+  {
+    title: "Disability Representations: Finding Biases in Automatic Image Generation",
+    venue: "CVPR 2024 Workshop AVA",
+    role: "Sole author",
+    href: "https://arxiv.org/abs/2406.14993",
+  },
+  {
+    title: "Towards measuring and scoring speaker diarization fairness",
+    venue: "arXiv 2023",
+    role: "First author",
+    href: "https://arxiv.org/abs/2302.09991",
+  },
+  {
+    title: "Diarisation multimodale: vers des modèles robustes et justes en contexte réel",
+    venue: "PhD thesis, Institut Polytechnique de Paris, 2023",
+    role: "Sole author",
+    href: "https://theses.hal.science/tel-04345081",
+  },
+];
+
+const patents = [
+  {
+    title: "Computer-based platforms and methods for efficient AI-based digital video shot indexing",
+    number: "US 12,288,377",
+    year: "2025",
+    href: "https://patents.justia.com/patent/12288377",
+  },
+  {
+    title: "Systems and methods for AI generation of image captions enriched with multiple AI modalities",
+    number: "US 12,148,233",
+    year: "2024",
+    href: "https://patents.justia.com/patent/12148233",
+  },
+];
+
+const activities = [
+  { text: "TEDx talk on disability biases in AI systems", date: "Mar 2024" },
+  { text: "Invited panelist at the OECD on AI and disability", date: "Dec 2024" },
+  { text: "Board member of Universal Wings Mobility", date: "Jul 2025" },
+  { text: "Reviewer for ICASSP 2026, ICPRAI 2026 and ICME 2025", date: "2025 to 2026" },
+  { text: "Scientific committee of JETSAN 2025", date: "2025" },
+];
+
+const profilePageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: new URL("/cv/", SITE.url).toString(),
+  name: title,
+  mainEntity: PERSON_SCHEMA,
+};
 ---
 
-<BaseLayout title={title} description={description} footerSecondaryLinks={footerSecondaryLinks}>
+<BaseLayout title={title} description={description} ogType="profile" footerSecondaryLinks={footerSecondaryLinks}>
+  <script slot="head-extra" type="application/ld+json" is:inline set:html={JSON.stringify(profilePageSchema)} />
   <main id="site-main" class="site-main">
     <div class="site-shell">
       <h1 class="page-title">Resume</h1>
       <p class="page-lede">
-        <a href={SITE.cvPath} download="CV_YannisTevissen_en.pdf">Download the CV (PDF, English)</a>. The full
-        publication record is under <a href="/research/#publications">Publications</a>.
+        Yannis Tevissen, Head of Research at Moments Lab, based in Paris. A one-page version is available as a
+        <a href={SITE.cvPath} download="CV_YannisTevissen_en.pdf">PDF</a>.
       </p>
 
-      <div class="cv-embed">
-        <iframe src={`${SITE.cvPath}#view=FitH&navpanes=0`} title="Curriculum Vitae of Yannis Tevissen" loading="lazy"
-        ></iframe>
-      </div>
-      <p class="section-foot">
-        <a href="/contact/">← Contact</a> ·
-        <a href="/research/#publications">Publications →</a>
-      </p>
+      <section id="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <ul class="pub-list">
+          {
+            experience.map((role) => (
+              <li class="pub-item cv-entry">
+                <p class="pub-title">
+                  {role.title}, {role.href ? <a href={role.href}>{role.org}</a> : role.org}
+                </p>
+                <p class="cv-when">
+                  <span>{role.dates}</span>
+                  {role.place && <span>{role.place}</span>}
+                </p>
+                {role.summary && <p class="cv-summary">{role.summary}</p>}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="education" aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        <ul class="pub-list">
+          {
+            education.map((degree) => (
+              <li class="pub-item cv-entry">
+                <p class="pub-title">
+                  {degree.href ? <a href={degree.href}>{degree.name}</a> : degree.name}, {degree.school}
+                </p>
+                <p class="cv-when">
+                  <span>{degree.dates}</span>
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="publications" aria-labelledby="publications-heading">
+        <h2 id="publications-heading">Selected publications</h2>
+        <ul class="pub-list">
+          {
+            selected.map((paper) => (
+              <li class="pub-item">
+                <p class="pub-title">
+                  <a href={paper.href}>{paper.title}</a>
+                </p>
+                <p class="pub-meta">
+                  {paper.venue}, {paper.role.toLowerCase()}
+                  {paper.note && <>, {paper.note}</>}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="section-foot">
+          All papers, with code and datasets, are under <a href="/research/#publications">Research</a>.
+        </p>
+      </section>
+
+      <section id="patents" aria-labelledby="patents-heading">
+        <h2 id="patents-heading">Patents</h2>
+        <ul class="pub-list">
+          {
+            patents.map((patent) => (
+              <li class="pub-item">
+                <p class="pub-title">
+                  <a href={patent.href}>{patent.title}</a>
+                </p>
+                <p class="pub-meta">
+                  {patent.number}, {patent.year}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="activities" aria-labelledby="activities-heading">
+        <h2 id="activities-heading">Talks and service</h2>
+        <ul class="pub-list">
+          {
+            activities.map((item) => (
+              <li class="pub-item cv-entry">
+                <p class="cv-line">{item.text}</p>
+                <p class="cv-when">
+                  <span>{item.date}</span>
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="languages" aria-labelledby="languages-heading">
+        <h2 id="languages-heading">Languages</h2>
+        <p>French is my first language, I work in English every day, and I have basic German.</p>
+      </section>
     </div>
   </main>
 </BaseLayout>

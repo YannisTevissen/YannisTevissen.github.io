@@ -1,56 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProfileLinks from "../components/ProfileLinks.astro";
-import { SITE } from "../lib/site";
+import { PERSON_SCHEMA, SITE } from "../lib/site";
 
 const title = "Yannis Tevissen - Head of Research at Moments Lab";
 const description =
   "How can a model efficiently understand long-context data with complex temporal, spatial, and narrative dependencies? Research at Moments Lab, with work on fairness, accessibility, and disability representation.";
 const keywords =
   "Yannis Tevissen, multimodal retrieval, video understanding, video indexing, frame selection, PEEK, vision language models, AI fairness, accessibility, assistive technology, AI4Science, Moments Lab, Head of Research, SAMOVAR, Télécom SudParis";
-
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Yannis Tevissen",
-  url: "https://yannistevissen.fr/",
-  jobTitle: "Head of Research",
-  worksFor: {
-    "@type": "Organization",
-    name: "Moments Lab",
-    url: "https://momentslab.com",
-  },
-  affiliation: {
-    "@type": "ResearchOrganization",
-    name: "SAMOVAR, Télécom SudParis, Institut Polytechnique de Paris",
-    url: "https://samovar.telecom-sudparis.eu/",
-  },
-  sameAs: [
-    "https://scholar.google.com/citations?user=jEnK4FIAAAAJ",
-    "https://www.linkedin.com/in/yannis-tevissen",
-    "https://github.com/YannisTevissen",
-    "https://huggingface.co/YannisTevissen",
-    "https://bsky.app/profile/yannistevissen.fr",
-    "https://x.com/yannistevissen",
-  ],
-  email: "mailto:contact@yannistevissen.fr",
-  image: "https://yannistevissen.fr/assets/img/profile.png",
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "Institut Polytechnique de Paris",
-  },
-  knowsAbout: [
-    "Multimodal retrieval",
-    "Multimodal reasoning",
-    "Video indexing",
-    "Frame selection",
-    "Large-scale video data",
-    "AI fairness",
-    "Speaker diarization",
-    "Accessibility and assistive technology",
-    "AI for science",
-  ],
-};
 
 const websiteSchema = {
   "@context": "https://schema.org",
@@ -146,7 +103,7 @@ const selectedWork: WorkEntry[] = [
   bodyClass="page-home"
 >
   <Fragment slot="head-extra">
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(personSchema)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(PERSON_SCHEMA)} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteSchema)} />
   </Fragment>
 
@@ -172,10 +129,10 @@ const selectedWork: WorkEntry[] = [
           </figure>
           <div class="hero-copy">
             <h1 id="hero-title" class="hero-role">
-              Head of Research · <a href="https://research.momentslab.com">Moments Lab</a>
+              Head of Research at <a href="https://research.momentslab.com">Moments Lab</a>
             </h1>
             <p class="hero-affiliation">
-              Associate Researcher · <a href="https://samovar.telecom-sudparis.eu/">SAMOVAR</a>, Télécom SudParis
+              Associate researcher at <a href="https://samovar.telecom-sudparis.eu/">SAMOVAR</a>, Télécom SudParis
             </p>
             <p class="hero-lead">
               I lead research on <a href="/research/">multimodal retrieval and reasoning</a> at
@@ -184,8 +141,8 @@ const selectedWork: WorkEntry[] = [
               <a href="/research/#thesis">multimodal speaker diarization</a>, advised by Jérôme Boudy and Gérard
               Chollet. I am also an associate researcher at
               <a href="https://samovar.telecom-sudparis.eu/">SAMOVAR</a>, Télécom SudParis, where I co-supervise PhD
-              work on efficient video understanding. One question governs my work: how can a model efficiently understand long-context data with
-              complex temporal, spatial and narrative dependencies?
+              work on efficient video understanding. One question governs my work: how can a model efficiently
+              understand long-context data with complex temporal, spatial and narrative dependencies?
             </p>
             <p>
               I also contribute to research on <a href="https://arxiv.org/abs/2302.09991">fairness</a>, accessibility
@@ -211,13 +168,9 @@ const selectedWork: WorkEntry[] = [
             </p>
             <div class="hero-actions">
               <a href="/research/">Research</a>
-              <span aria-hidden="true">·</span>
               <a href="/research/#publications">Publications</a>
-              <span aria-hidden="true">·</span>
               <a href="/research/#artifacts">Artifacts</a>
-              <span aria-hidden="true">·</span>
               <a href={SITE.cvPath}>CV (PDF)</a>
-              <span aria-hidden="true">·</span>
               <a href="/contact/">Contact</a>
             </div>
           </div>
