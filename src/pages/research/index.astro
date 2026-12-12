@@ -24,7 +24,6 @@ type Artifact = {
 type ArtifactGroup = {
   id: string;
   heading: string;
-  lede: string;
   items: Artifact[];
 };
 
@@ -32,14 +31,12 @@ const artifactGroups: ArtifactGroup[] = [
   {
     id: "video-understanding",
     heading: "Video understanding research",
-    lede: "Code and data behind the frame selection, captioning, retrieval, and diarization work, across video, image, and speech. The recurring question is how much of the available signal a model actually needs, and how to tell when a reported gain is real rather than an artefact of how the input was sampled.",
     items: [
       {
         name: "PEEK",
         href: "https://github.com/momentslab/peek",
         kind: "Code",
-        summary:
-          "A lightweight dynamic frame selector that distils caption-conditioned relevance from a teacher model, for video captioning under a small frame budget. BMVC 2026.",
+        summary: "A small frame selector for video captioning under a frame budget. BMVC 2026.",
         links: [
           { label: "Code", href: "https://github.com/momentslab/peek" },
           { label: "arXiv", href: "https://arxiv.org/abs/2605.31029" },
@@ -51,8 +48,7 @@ const artifactGroups: ArtifactGroup[] = [
         name: "Awesome Efficient VideoLLM",
         href: "https://github.com/momentslab/awesome-efficient-videollm",
         kind: "Code",
-        summary:
-          "The curated method list behind the VideoLLM inference-efficiency survey: input selection, encoder computation, token reduction before the LLM, and decoder and KV-cache optimisation, organised by where in the pipeline each mechanism acts.",
+        summary: "The curated method list behind the VideoLLM inference-efficiency survey.",
         links: [
           { label: "Repository", href: "https://github.com/momentslab/awesome-efficient-videollm" },
           { label: "arXiv", href: "https://arxiv.org/abs/2609.10355" },
@@ -62,8 +58,7 @@ const artifactGroups: ArtifactGroup[] = [
         name: "Frame sampling benchmark",
         href: "https://github.com/momentslab/frame-sampling",
         kind: "Code",
-        summary:
-          "A controlled benchmark showing that measured video reasoning performance for small vision-language models shifts substantially with the frame sampling strategy alone.",
+        summary: "Shows that small VLM video scores shift with the frame sampling strategy alone.",
         links: [
           { label: "Code", href: "https://github.com/momentslab/frame-sampling" },
           { label: "arXiv", href: "https://arxiv.org/abs/2509.14769" },
@@ -75,7 +70,7 @@ const artifactGroups: ArtifactGroup[] = [
         name: "AstroCaptions",
         href: "https://huggingface.co/datasets/momentslab/AstroCaptions",
         kind: "Dataset",
-        summary: "Captioning dataset built from archival space imagery, used for multimodal caption enrichment work.",
+        summary: "Captioning dataset of archival space imagery.",
       },
       {
         name: "Falcon-TSCPD",
@@ -87,8 +82,7 @@ const artifactGroups: ArtifactGroup[] = [
         name: "VoxConverse TSCPD",
         href: "https://huggingface.co/datasets/YannisTevissen/voxconverse_tscpd",
         kind: "Dataset",
-        summary:
-          "Speaker change point annotations derived from VoxConverse, for evaluating text-side change detection in diarization pipelines.",
+        summary: "Speaker change point annotations derived from VoxConverse.",
         meta: "BSD 3-Clause",
       },
     ],
@@ -96,21 +90,19 @@ const artifactGroups: ArtifactGroup[] = [
   {
     id: "ai-for-science",
     heading: "AI for science",
-    lede: "Retrieval and evidence grounding applied to scientific literature and clinical data, and the data work that makes capability-conditioned settings measurable at all.",
     items: [
       {
         name: "UpToCure",
         href: "https://github.com/YannisTevissen/UpToCure",
         kind: "Code",
-        summary:
-          "Assembles published research on rare diseases into readable, sourced reports, applying retrieval and evidence grounding to scientific literature.",
+        summary: "Turns published research on rare diseases into readable, sourced reports.",
       },
       {
         name: "Open SMA Research Data",
         href: "https://huggingface.co/collections/YannisTevissen/open-sma-research-data",
         kind: "Collection",
         summary:
-          "A provenance-first index of the spinal muscular atrophy data that is genuinely open, mirrored from the original studies with attribution and checksums, plus a derived reach-intent benchmark and a browser explorer. Licences, access conditions, and stated limitations sit with each repository.",
+          "An index of genuinely open spinal muscular atrophy data, with a reach-intent benchmark and a browser explorer.",
         links: [
           {
             label: "Collection",
@@ -123,8 +115,7 @@ const artifactGroups: ArtifactGroup[] = [
         name: "AI for Disability",
         href: "https://huggingface.co/collections/YannisTevissen/ai-for-disability-67684a1a9966a2e699f6b114",
         kind: "Collection",
-        summary:
-          "A curated collection of datasets, models, Spaces, and papers that apply AI to disability-related tasks.",
+        summary: "Datasets, models, Spaces and papers that apply AI to disability.",
       },
     ],
   },
@@ -169,19 +160,10 @@ const mentees: Mentee[] = [
       <h1 class="page-title">Research</h1>
       <div class="page-lede">
         <p>
-          I study how multimodal models use evidence when the input is long, incomplete, or unevenly represented. An
-          hour of video has almost no explicit structure, and the query mixes language, metadata, and time. I build
-          systems that select which frames or segments to keep, retrieve the evidence that matters, and keep answers
-          anchored to specific moments. Evaluation is part of the same problem: reported gains move when you change the
-          frame sampling or how the benchmark was built, so the protocols have to make those dependencies visible
-          instead of averaging them away.
-        </p>
-        <p>
-          The same choices about which evidence to keep decide whose signal a model can read at all. I study that when
-          speech or movement falls outside the training distribution: fairness in speaker diarization, disability
-          representation in image generation, and open data and benchmarks for capability-conditioned settings. Papers
-          are under <a href="#publications">Publications</a>; datasets, models, and demos under
-          <a href="#artifacts">Artifacts</a>.
+          I study how multimodal models use evidence when the input is long, incomplete, or unevenly represented: which
+          frames to keep, how to retrieve what matters, and how to keep answers anchored to specific moments. The same
+          choices decide whose signal a model can read at all, so I also work on fairness in speaker diarization and
+          disability representation.
         </p>
       </div>
 
@@ -195,12 +177,9 @@ const mentees: Mentee[] = [
       <section id="publications" aria-labelledby="publications-heading">
         <h2 id="publications-heading">Publications</h2>
         <p class="page-lede" style="margin-top: 0.5rem">
-          Recent work is on multimodal retrieval and reasoning over video. The earlier papers are on multimodal speech
-          processing, robustness, and fairness, and those questions carried over. Citation counts are on
-          <a href="https://scholar.google.com/citations?user=jEnK4FIAAAAJ">Google Scholar</a>, and the record is also
-          indexed on <a href="https://dblp.org/pid/338/0007.html">DBLP</a> and
-          <a href="https://www.semanticscholar.org/author/2202022815">Semantic Scholar</a>. Code, datasets, and demos
-          are under <a href="#artifacts">Artifacts</a>.
+          Also on <a href="https://scholar.google.com/citations?user=jEnK4FIAAAAJ">Google Scholar</a>,
+          <a href="https://dblp.org/pid/338/0007.html">DBLP</a> and
+          <a href="https://www.semanticscholar.org/author/2202022815">Semantic Scholar</a>.
         </p>
 
         <h3 class="pub-year">2026</h3>
@@ -539,9 +518,6 @@ const mentees: Mentee[] = [
 
       <section id="artifacts" aria-labelledby="artifacts-heading">
         <h2 id="artifacts-heading">Artifacts</h2>
-        <p class="page-lede" style="margin-top: 0.5rem">
-          Datasets, models, code, and demos you can download and run, grouped by the research line they came from.
-        </p>
 
         <nav class="artifact-links" aria-label="Artifact groups">
           {artifactGroups.map((group) => <a href={`#${group.id}`}>{group.heading}</a>)}
@@ -553,9 +529,6 @@ const mentees: Mentee[] = [
               <h3 id={`${group.id}-heading`} style="margin-top: 2rem">
                 {group.heading}
               </h3>
-              <p class="page-lede" style="margin-top: 0.5rem">
-                {group.lede}
-              </p>
               <ul class="pub-list">
                 {group.items.map((item) => (
                   <li class="pub-item">
@@ -616,19 +589,14 @@ const mentees: Mentee[] = [
 
         <h3 id="working-heading">Working with me</h3>
         <p>
-          I am interested in supervising work on evidence selection under a budget, evaluation that survives contact
-          with real data, and assistive systems where the signal depends on the person using them. If that overlaps with
-          what you want to work on, <a href="/contact/">get in touch</a>.
+          I supervise work on evidence selection under a budget, evaluation on real data, and assistive systems.
+          <a href="/contact/">Get in touch</a>.
         </p>
       </section>
 
       <section id="service" aria-labelledby="service-heading">
         <h2 id="service-heading">Service</h2>
-        <p>
-          Reviewer for ICASSP 2026, ICPRAI 2026, and ICME 2025, and a member of the scientific committee of JETSAN 2025.
-          Granted US patents on shot-level video indexing and on multimodal enrichment of generated captions are listed
-          under <a href="#publications">Publications</a>.
-        </p>
+        <p>Reviewer for ICASSP 2026, ICPRAI 2026, and ICME 2025. Scientific committee of JETSAN 2025.</p>
         <p class="section-foot">
           <a href="#publications">Publications ↑</a>
           <a href="#artifacts">Artifacts ↑</a>

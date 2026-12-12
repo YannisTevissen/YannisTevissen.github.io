@@ -14,6 +14,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
+      customPages: ["https://yannistevissen.fr/slides/generationai-2026/"],
       filter: (page) => !excludedSitemapPaths.some((path) => page.includes(path)),
     }),
   ],
