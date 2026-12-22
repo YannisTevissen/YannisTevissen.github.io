@@ -1,0 +1,4 @@
+[submodule "paris"]
+	path = paris
+	url = https://github.com/YannisTevissen/paris.git
+	branch = main
