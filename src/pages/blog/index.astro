@@ -6,7 +6,7 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
 );
 
-const title = "Blog & Press - Yannis Tevissen";
+const title = "Writing & Talks - Yannis Tevissen";
 const description = "Technical notes, prototypes, press coverage, interviews, and public talks by Yannis Tevissen.";
 const footerSecondaryLinks = [
   { href: "/research/", label: "Research" },
@@ -17,7 +17,7 @@ const footerSecondaryLinks = [
 <BaseLayout title={title} description={description} showFeedLink footerSecondaryLinks={footerSecondaryLinks}>
   <main id="site-main" class="site-main">
     <div class="site-shell">
-      <h1 class="page-title">Blog &amp; Press</h1>
+      <h1 class="page-title">Writing &amp; Talks</h1>
       <section aria-labelledby="notes">
         <h2 id="notes">Notes</h2>
         <ul class="post-list">

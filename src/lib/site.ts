@@ -70,35 +70,10 @@ export type NavItem = {
 };
 
 export const NAV: NavItem[] = [
-  { href: "/", label: "About", matches: ["/"] },
-  {
-    href: "/research/",
-    label: "Research",
-    matches: ["/research/", "/publications/", "/artifacts/", "/students/", "/selected-work/"],
-    children: [
-      { href: "/research/#publications", label: "Publications" },
-      { href: "/research/#artifacts", label: "Artifacts" },
-      { href: "/research/#teaching", label: "Teaching & mentoring" },
-    ],
-  },
-  {
-    href: "/advocacy/",
-    label: "Blog & Advocacy",
-    matches: ["/advocacy/", "/blog/", "/talks/"],
-    children: [
-      { href: "/blog/", label: "Blog & Press" },
-      { href: "/advocacy/", label: "Advocacy" },
-    ],
-  },
-  {
-    href: "/contact/",
-    label: "Contact",
-    matches: ["/contact/", "/cv/"],
-    children: [
-      { href: "/contact/", label: "Contact" },
-      { href: "/cv/", label: "Resume" },
-    ],
-  },
+  { href: "/research/", label: "Research", matches: ["/research/", "/publications/", "/artifacts/", "/students/", "/selected-work/"] },
+  { href: "/blog/", label: "Writing", matches: ["/blog/", "/talks/"] },
+  { href: "/advocacy/", label: "Advocacy", matches: ["/advocacy/"] },
+  { href: "/contact/", label: "Contact", matches: ["/contact/", "/cv/"] },
 ];
 
 export const SOCIAL_LINKS = [
