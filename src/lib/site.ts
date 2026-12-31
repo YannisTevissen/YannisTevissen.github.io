@@ -70,7 +70,11 @@ export type NavItem = {
 };
 
 export const NAV: NavItem[] = [
-  { href: "/research/", label: "Research", matches: ["/research/", "/publications/", "/artifacts/", "/students/", "/selected-work/"] },
+  {
+    href: "/research/",
+    label: "Research",
+    matches: ["/research/", "/publications/", "/artifacts/", "/students/", "/selected-work/"],
+  },
   { href: "/blog/", label: "Writing", matches: ["/blog/", "/talks/"] },
   { href: "/advocacy/", label: "Advocacy", matches: ["/advocacy/"] },
   { href: "/contact/", label: "Contact", matches: ["/contact/", "/cv/"] },

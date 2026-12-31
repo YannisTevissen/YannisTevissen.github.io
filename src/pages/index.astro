@@ -4,8 +4,10 @@ import ResearchHome from "../components/ResearchHome.astro";
 import { PERSON_SCHEMA } from "../lib/site";
 
 const title = "Yannis Tevissen | Efficient Multimodal AI";
-const description = "AI researcher working on efficient multimodal understanding, video retrieval and reasoning, and AI for science and accessibility. Head of Research at Moments Lab and Associate Researcher at SAMOVAR.";
-const keywords = "Yannis Tevissen, efficient multimodal AI, video understanding, vision-language models, video retrieval, frame selection, AI for science, AI fairness, accessibility, Moments Lab, SAMOVAR";
+const description =
+  "AI researcher working on efficient multimodal understanding, video retrieval and reasoning, and AI for science and accessibility. Head of Research at Moments Lab and Associate Researcher at SAMOVAR.";
+const keywords =
+  "Yannis Tevissen, efficient multimodal AI, video understanding, vision-language models, video retrieval, frame selection, AI for science, AI fairness, accessibility, Moments Lab, SAMOVAR";
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -15,7 +17,15 @@ const websiteSchema = {
 };
 ---
 
-<BaseLayout title={title} description={description} keywords={keywords} showFeedLink bodyClass="page-home" ogImageAlt="Yannis Tevissen" twitterCard="summary_large_image">
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  showFeedLink
+  bodyClass="page-home"
+  ogImageAlt="Yannis Tevissen"
+  twitterCard="summary_large_image"
+>
   <Fragment slot="head-extra">
     <script type="application/ld+json" is:inline set:html={JSON.stringify(PERSON_SCHEMA)} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteSchema)} />
