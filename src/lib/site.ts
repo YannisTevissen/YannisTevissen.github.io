@@ -2,7 +2,7 @@ export const SITE = {
   url: "https://yannistevissen.fr",
   title: "Yannis Tevissen",
   description:
-    "Research on retrieval and reasoning over long-form video, and on fairness, accessibility, and disability representation in AI.",
+    "Research on efficient multimodal AI, video understanding, retrieval and reasoning, with work on fairness, accessibility and AI for science.",
   author: "Yannis Tevissen",
   email: "contact@yannistevissen.fr",
   defaultOgImage: "/assets/img/og-card.png",
@@ -12,12 +12,16 @@ export const SITE = {
 } as const;
 
 /** schema.org Person for the home page and the resume. `sameAs` lists only profiles checked to be his. */
+export const PERSON_ID = `${SITE.url}/#person`;
+
 export const PERSON_SCHEMA = {
   "@context": "https://schema.org",
+  "@id": PERSON_ID,
   "@type": "Person",
   name: "Yannis Tevissen",
   url: "https://yannistevissen.fr/",
   jobTitle: "Head of Research",
+  description: SITE.description,
   worksFor: {
     "@type": "Organization",
     name: "Moments Lab",
@@ -45,6 +49,10 @@ export const PERSON_SCHEMA = {
     name: "Institut Polytechnique de Paris",
   },
   knowsAbout: [
+    "Efficient multimodal AI",
+    "Video understanding",
+    "Vision-language models",
+    "Inference efficiency",
     "Multimodal retrieval",
     "Multimodal reasoning",
     "Video indexing",

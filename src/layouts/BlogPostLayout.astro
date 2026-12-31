@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
-import { SITE } from "../lib/site";
+import { PERSON_ID, SITE } from "../lib/site";
 
 interface Props {
   title: string;
@@ -57,11 +57,13 @@ const articleSchema = {
   ...(keywords ? { keywords: keywords.split(",").map((k) => k.trim()) } : {}),
   author: {
     "@type": "Person",
+    "@id": PERSON_ID,
     name: SITE.author,
     url: `${SITE.url}/`,
   },
   publisher: {
     "@type": "Person",
+    "@id": PERSON_ID,
     name: SITE.author,
     url: `${SITE.url}/`,
   },

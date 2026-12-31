@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ResearchHome from "../components/ResearchHome.astro";
-import { PERSON_SCHEMA } from "../lib/site";
+import { PERSON_ID, PERSON_SCHEMA, SITE } from "../lib/site";
 
 const title = "Yannis Tevissen | Efficient Multimodal AI";
 const description =
@@ -11,9 +11,25 @@ const keywords =
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${SITE.url}/#website`,
   name: "Yannis Tevissen",
   url: "https://yannistevissen.fr/",
   description,
+  publisher: { "@id": PERSON_ID },
+  inLanguage: "en",
+};
+
+const profileSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${SITE.url}/#profile`,
+  url: `${SITE.url}/`,
+  name: title,
+  description,
+  dateModified: "2026-12-31",
+  inLanguage: "en",
+  isPartOf: { "@id": `${SITE.url}/#website` },
+  mainEntity: PERSON_SCHEMA,
 };
 ---
 
@@ -27,7 +43,7 @@ const websiteSchema = {
   twitterCard="summary_large_image"
 >
   <Fragment slot="head-extra">
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(PERSON_SCHEMA)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(profileSchema)} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteSchema)} />
   </Fragment>
   <ResearchHome />

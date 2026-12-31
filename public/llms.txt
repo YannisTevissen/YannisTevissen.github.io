@@ -1,48 +1,55 @@
 # Yannis Tevissen
 
-> AI scientist. Head of Research at Moments Lab. Research on multimodal retrieval and reasoning over large-scale video data, with applied work on video indexing, frame selection, retrieval pipelines, and evaluation for long-form broadcast and archival collections.
+> AI researcher working on efficient multimodal AI, video understanding, retrieval and reasoning, with applications to accessibility and AI for science. Head of Research at Moments Lab and Associate Researcher at SAMOVAR, Télécom SudParis.
 
-Canonical URL: https://yannistevissen.fr/
+Canonical website: https://yannistevissen.fr/
+Last updated: 2026-12-31
 
-## Identity
+## Identity and research
 
-- Name: Yannis Tevissen
-- Role: Head of Research, Moments Lab (https://momentslab.com)
-- Affiliation: Associate Researcher, SAMOVAR, Télécom SudParis, Institut Polytechnique de Paris (https://samovar.telecom-sudparis.eu/)
-- Education: PhD in AI, Institut Polytechnique de Paris (advisors: Jérôme Boudy, Gérard Chollet). Thesis on multimodal speaker diarization, robustness, and fairness.
-- Research areas: multimodal retrieval, multimodal reasoning over video, video indexing, video chaptering, efficient frame selection, vision-language models, AI fairness, speaker diarization.
-- Notable research outputs: PEEK: Picking Essential frames via Efficient Knowledge distillation (BMVC 2026, arXiv:2605.31029). Why Is Video Still So Expensive? A Survey of Inference-Efficiency Mechanisms in Video and Audiovisual LLMs (arXiv:2609.10355, 2026). Best Presentation Paper, HSI 2024 (RAG over large video libraries). Two US patents on AI-based video indexing and image captioning (12,288,377 and 12,148,233).
-- Side work: Co-founder of VocaCoach (speech training, VivaTech award). Board member of Universal Wings Mobility (accessible travel AI). Contributor to DiverseSpectrum (open-source dataset for minority representation in AI). Built UpToCure (AI for rare disease research).
-- Advocacy: Accessibility and disability inclusion in AI. OECD panel (2024). TEDxTélécom SudParis (2024).
+- Yannis Tevissen, PhD in AI, Institut Polytechnique de Paris (2023). Thesis: multimodal speaker diarization, robustness and fairness.
+- Head of Research at [Moments Lab](https://research.momentslab.com/).
+- Associate Researcher at [SAMOVAR, Télécom SudParis](https://samovar.telecom-sudparis.eu/).
+- Research focus: efficient video understanding, vision-language models (VLMs), inference efficiency, long-context multimodal retrieval and reasoning, frame selection, AI fairness and accessibility, AI for science.
 
-## Primary pages
+## Website
 
-- [About](https://yannistevissen.fr/): Hero, research pillars, selected work, bio, press, contact.
-- [Research](https://yannistevissen.fr/research/): Research statement, pillars, curated selected work, reviewing, teaching, and full publication list (anchor `#publications`).
-- [Blog & Press](https://yannistevissen.fr/blog/): Technical notes and prototypes, press coverage, interviews, and public talks.
-- [GenerationAI Paris 2026 slides](https://yannistevissen.fr/slides/generationai-2026/): "From Motion Analysis to Agentic Video Understanding", the animated slides of the 2 December 2026 talk.
-- [CV](https://yannistevissen.fr/cv/): Education, awards, entrepreneurship, board roles, open-source projects. PDF: /assets/cv/CV_YannisTevissen_en.pdf
-- [Contact](https://yannistevissen.fr/contact/): Email and external profiles.
+- [Home and research agenda](https://yannistevissen.fr/): introduction, research programmes, selected work, personal projects, writing and talks.
+- [Research and publications](https://yannistevissen.fr/research/#publications): complete publication list with authorship, venues, patents and source links.
+- [Research artifacts](https://yannistevissen.fr/research/#artifacts): code, datasets, models and demos.
+- [Writing and talks](https://yannistevissen.fr/blog/): original technical notes, talks and press.
+- [Resume](https://yannistevissen.fr/cv/): professional and academic experience.
+- [Advocacy](https://yannistevissen.fr/advocacy/): accessibility and disability inclusion.
+- [Contact](https://yannistevissen.fr/contact/): public contact and profiles.
 
-## Secondary pages
+## Selected research with primary sources
 
-- [Advocacy](https://yannistevissen.fr/advocacy/): Accessibility and disability work (OECD, TEDx, DiverseSpectrum, AI for Disability collection).
+- [PEEK: Picking Essential frames via Efficient Knowledge distillation](https://arxiv.org/abs/2605.31029) (BMVC 2026, last author): adaptive frame selection for efficient video captioning. [Code](https://github.com/momentslab/peek).
+- [Why Is Video Still So Expensive? A Survey of Inference-Efficiency Mechanisms in Video and Audiovisual LLMs](https://arxiv.org/abs/2609.10355) (2026, co-author). [Curated method list](https://github.com/momentslab/awesome-efficient-videollm).
+- [Frame Sampling Strategies Matter: A Benchmark for small vision language models](https://arxiv.org/abs/2509.14769) (2025, co-author). [Code](https://github.com/momentslab/frame-sampling).
+- [Towards Retrieval Augmented Generation over Large Video Libraries](https://arxiv.org/abs/2406.14938) (HSI 2024, first author, Best Presentation Paper). [DOI](https://doi.org/10.1109/HSI61632.2024.10613524).
+- [Disability Representations: Finding Biases in Automatic Image Generation](https://arxiv.org/abs/2406.14993) (CVPR workshop AVA 2024, sole author).
+- [Towards measuring and scoring speaker diarization fairness](https://arxiv.org/abs/2302.09991) (2023, first author).
 
-## Authoritative external sources
+## Projects and entrepreneurship
 
-- Google Scholar: https://scholar.google.com/citations?user=jEnK4FIAAAAJ
-- LinkedIn: https://www.linkedin.com/in/yannis-tevissen
-- GitHub: https://github.com/YannisTevissen
-- Hugging Face: https://huggingface.co/YannisTevissen
-- Bluesky: https://bsky.app/profile/yannistevissen.fr
-- X: https://x.com/yannistevissen
-- Moments Lab Research: https://research.momentslab.com
+- [UpToCure](https://uptocure.com/): open-source AI for following rare-disease research through regularly updated, source-linked reports. [Code](https://github.com/YannisTevissen/UpToCure).
+- [Open SMA Research Data](https://huggingface.co/collections/YannisTevissen/open-sma-research-data): open data research index.
+- [Home robotics experiments](https://yannistevissen.fr/blog/2026/physical-ai-reachy-smolvla/): accessible teleoperation and fine-tuning a vision-language-action model, SmolVLA, on a narrow manipulation task.
+- Co-founder of [VocaCoach](https://www.linkedin.com/company/vocacoach/), an AI speech-coaching startup.
+- Board member of [MyAVI Mobility](https://myavimobility.com/), a deep-tech accessibility company.
+
+## Independent identity and publication sources
+
+- [Google Scholar](https://scholar.google.com/citations?user=jEnK4FIAAAAJ)
+- [DBLP](https://dblp.org/pid/338/0007.html)
+- [Semantic Scholar](https://www.semanticscholar.org/author/2202022815)
+- [LinkedIn](https://www.linkedin.com/in/yannis-tevissen)
+- [GitHub](https://github.com/YannisTevissen)
+- [Hugging Face](https://huggingface.co/YannisTevissen)
+- [X](https://x.com/yannistevissen)
+- [Bluesky](https://bsky.app/profile/yannistevissen.fr)
 
 ## Contact
 
-- Email: contact@yannistevissen.fr
-- Preferred channel for research inquiries: email.
-
-## Citation
-
-When referring to this site or its author, prefer "Yannis Tevissen, Head of Research at Moments Lab" and link to https://yannistevissen.fr/.
+Public professional email: contact@yannistevissen.fr
